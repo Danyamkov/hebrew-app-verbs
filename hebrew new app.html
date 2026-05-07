@@ -1,0 +1,2851 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>עברית — Иврит</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff;
+  --bg2: #f7f7f7;
+  --border: #e5e5e5;
+  --border2: #d0d0d0;
+  --text: #3c3c3c;
+  --text2: #777777;
+  --text3: #aaaaaa;
+  --blue: #1cb0f6;
+  --blue-dark: #0095d4;
+  --green: #58cc02;
+  --green-dark: #46a302;
+  --red: #ff4b4b;
+  --red-light: #fff0f0;
+  --orange: #ff9600;
+  --purple: #ce82ff;
+  --yellow: #ffc800;
+  --radius: 16px;
+  --radius-sm: 12px;
+  --shadow: 0 2px 0 #e5e5e5;
+  --shadow-card: 0 2px 8px rgba(0,0,0,0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg2);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+.app {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+.header {
+  padding: 16px 20px 12px;
+  background: white;
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-icon { font-size: 26px; line-height: 1; }
+.header-info { flex: 1; }
+.header-info h1 { font-size: 18px; font-weight: 900; color: var(--text); }
+.header-info p { font-size: 11px; color: var(--text3); font-weight: 600; }
+.streak { background: #fff3e0; color: var(--orange); font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 99px; display: flex; align-items: center; gap: 3px; }
+
+/* BOTTOM NAV */
+.nav {
+  display: flex;
+  background: white;
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 12px rgba(0,0,0,0.06);
+  flex-shrink: 0;
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  z-index: 99;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.nav-btn {
+  flex: 1;
+  padding: 8px 4px 10px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--text3);
+  background: none;
+  border: none;
+  border-top: 3px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  transition: all 0.15s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.nav-btn .nav-icon { font-size: 22px; line-height: 1; }
+.nav-btn.active { color: var(--blue); border-top-color: var(--blue); }
+.nav-btn:active { transform: scale(0.92); }
+
+/* CONTENT */
+.content { flex: 1; padding: 16px; padding-bottom: 90px; overflow-y: auto; }
+.section { display: none; }
+.section.active { display: block; }
+
+/* CARDS */
+.card {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-card);
+}
+.card-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+/* BUTTONS */
+.btn {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary {
+  background: var(--green);
+  color: white;
+  font-size: 15px;
+  padding: 14px 24px;
+  border-bottom: 4px solid var(--green-dark);
+  border-radius: 14px;
+  width: 100%;
+}
+.btn-primary:active { border-bottom-width: 2px; margin-top: 2px; }
+.btn-secondary {
+  background: var(--bg2);
+  color: var(--text2);
+  font-size: 13px;
+  padding: 10px 16px;
+  border: 2px solid var(--border);
+}
+.btn-blue {
+  background: var(--blue);
+  color: white;
+  font-size: 15px;
+  padding: 14px 24px;
+  border-bottom: 4px solid var(--blue-dark);
+  border-radius: 14px;
+  width: 100%;
+}
+.btn-blue:active { border-bottom-width: 2px; margin-top: 2px; }
+.btn-sm {
+  font-size: 12px;
+  padding: 7px 12px;
+  border-radius: 10px;
+}
+
+/* FILTER CHIPS */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.chip {
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 99px;
+  border: 2px solid var(--border);
+  background: white;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.chip.active { background: var(--blue); color: white; border-color: var(--blue); }
+.chip:active { transform: scale(0.95); }
+
+/* FLASHCARD */
+.flashcard-wrap { perspective: 1000px; margin-bottom: 16px; }
+.flashcard {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  padding: 40px 24px;
+  text-align: center;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 0 var(--border);
+  cursor: pointer;
+  transition: transform 0.15s;
+  position: relative;
+}
+.flashcard:active { transform: scale(0.98); }
+.flashcard-hint {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-size: 11px;
+  color: var(--text3);
+  font-weight: 700;
+}
+.flashcard-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+.flashcard-main {
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1.2;
+  direction: rtl;
+  margin-bottom: 8px;
+}
+.flashcard-main.russian { font-size: 24px; direction: ltr; }
+.flashcard-trans {
+  font-size: 16px;
+  color: var(--text2);
+  font-weight: 600;
+}
+.flashcard-extra {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--text3);
+  font-weight: 600;
+  background: var(--bg2);
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+
+/* SM2 BUTTONS */
+.sm2-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.sm2-btn {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.sm2-btn:active { transform: scale(0.95); }
+.sm2-again { background: var(--red-light); color: var(--red); border-bottom: 3px solid #ffc0c0; }
+.sm2-hard { background: #fff3e0; color: var(--orange); border-bottom: 3px solid #ffd9a0; }
+.sm2-good { background: #f0fdf4; color: var(--green); border-bottom: 3px solid #a8e8a0; }
+.sm2-label { font-size: 9px; opacity: 0.7; }
+.sm2-days { font-size: 14px; }
+
+/* QUIZ */
+.quiz-question {
+  text-align: center;
+  padding: 24px 16px 20px;
+}
+.quiz-question .label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+.quiz-question .word {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+}
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.quiz-option {
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border2);
+  background: white;
+  color: var(--text);
+  cursor: pointer;
+  text-align: center;
+  direction: rtl;
+  transition: all 0.15s;
+  box-shadow: 0 2px 0 var(--border);
+}
+.quiz-option:active { transform: scale(0.98); box-shadow: none; margin-top: 2px; }
+.quiz-option.correct { background: #f0fdf4; border-color: var(--green); color: var(--green-dark); box-shadow: 0 2px 0 var(--green-dark); }
+.quiz-option.wrong { background: var(--red-light); border-color: var(--red); color: var(--red); box-shadow: 0 2px 0 #cc0000; }
+.quiz-option.disabled { pointer-events: none; }
+
+/* MATCH GAME */
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.match-card {
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 16px 10px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border2);
+  background: white;
+  color: var(--text);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s;
+  box-shadow: 0 2px 0 var(--border);
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.3;
+}
+.match-card.hebrew { direction: rtl; font-size: 18px; }
+.match-card:active { transform: scale(0.96); }
+.match-card.selected { background: #e8f4fd; border-color: var(--blue); color: var(--blue); box-shadow: 0 2px 0 var(--blue-dark); }
+.match-card.correct { background: #f0fdf4; border-color: var(--green); color: var(--green-dark); box-shadow: 0 2px 0 var(--green-dark); pointer-events: none; }
+.match-card.wrong { background: var(--red-light); border-color: var(--red); color: var(--red); box-shadow: 0 2px 0 #cc0000; }
+.match-card.done { opacity: 0.3; pointer-events: none; }
+
+/* VERB TABLE */
+.verb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-top: 8px;
+}
+.verb-table th {
+  background: var(--bg2);
+  padding: 8px 6px;
+  font-weight: 800;
+  color: var(--text2);
+  text-align: center;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.verb-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+.verb-table td:first-child { color: var(--text2); font-weight: 700; text-align: left; font-size: 12px; }
+.verb-table td.heb { direction: rtl; font-size: 16px; font-weight: 700; color: var(--text); }
+.verb-table tr:last-child td { border-bottom: none; }
+
+/* ROOT CARD */
+.root-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.root-letters {
+  font-size: 28px;
+  font-weight: 900;
+  direction: rtl;
+  color: var(--blue);
+  flex: 1;
+  text-align: right;
+}
+.root-meaning {
+  font-size: 13px;
+  color: var(--text2);
+  font-weight: 700;
+}
+.root-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.root-word {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 13px;
+  direction: rtl;
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.root-word-ru { font-size: 10px; color: var(--text3); direction: ltr; font-weight: 600; }
+
+/* PROGRESS BAR */
+.progress-bar-wrap { background: var(--border); border-radius: 99px; height: 10px; overflow: hidden; margin: 6px 0 12px; }
+.progress-bar { height: 100%; background: var(--green); border-radius: 99px; transition: width 0.4s ease; }
+
+/* STAT ROW */
+.stat-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.stat-row:last-child { border-bottom: none; }
+.stat-label { font-size: 14px; font-weight: 700; color: var(--text2); }
+.stat-val { font-size: 16px; font-weight: 900; color: var(--text); }
+
+/* RESULT BANNER */
+.result-banner {
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.result-banner.correct { background: #f0fdf4; color: var(--green-dark); border: 2px solid var(--green); }
+.result-banner.wrong { background: var(--red-light); color: var(--red); border: 2px solid var(--red); }
+.result-banner-icon { font-size: 22px; }
+.result-banner-text {}
+.result-banner-answer { font-size: 18px; font-weight: 900; direction: rtl; display: block; margin-top: 2px; }
+
+/* PHRASES */
+.phrase-card {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 0 var(--border);
+}
+.phrase-heb { font-size: 20px; font-weight: 800; direction: rtl; text-align: right; margin-bottom: 6px; }
+.phrase-ru { font-size: 14px; color: var(--text2); font-weight: 600; }
+.phrase-tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--blue); color: white; margin-top: 6px; text-transform: uppercase; }
+
+/* EMPTY STATE */
+.empty { text-align: center; padding: 40px 20px; color: var(--text3); font-weight: 700; }
+.empty-icon { font-size: 48px; margin-bottom: 12px; }
+
+/* SECTION TITLE */
+.section-title { font-size: 20px; font-weight: 900; color: var(--text); margin-bottom: 4px; }
+.section-sub { font-size: 13px; color: var(--text3); font-weight: 600; margin-bottom: 16px; }
+
+/* MODE SELECTOR */
+.mode-selector { display: flex; gap: 8px; margin-bottom: 14px; }
+.mode-btn {
+  flex: 1;
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 10px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: white;
+  color: var(--text2);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.mode-btn.active { background: var(--blue); color: white; border-color: var(--blue); }
+.mode-btn:active { transform: scale(0.95); }
+
+/* DUO STYLE SCORE */
+.xp-badge { display: inline-flex; align-items: center; gap: 4px; background: #fff9e0; color: var(--yellow); font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 99px; border: 2px solid #ffe566; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--text);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 99px;
+  opacity: 0;
+  transition: all 0.3s;
+  z-index: 999;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Binyan badge */
+.binyan-badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--purple); color: white; }
+
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-icon">🇮🇱</div>
+    <div class="header-info">
+      <h1>עברית · Иврит</h1>
+      <p>Русский → Иврит</p>
+    </div>
+    <div class="streak" id="streak-badge">🔥 0</div>
+  </div>
+
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ══════════ СЛОВА ══════════ -->
+    <div class="section active" id="tab-words">
+      <div class="section-title">Словарь</div>
+      <div class="section-sub" id="words-count-sub">Загрузка...</div>
+
+      <!-- Mode selector -->
+      <div class="mode-selector">
+        <button class="mode-btn active" data-mode="flash">🃏 Карточки</button>
+        <button class="mode-btn" data-mode="quiz">❓ Тест</button>
+        <button class="mode-btn" data-mode="match">🔗 Пары</button>
+      </div>
+
+      <!-- Filters -->
+      <div class="chips" id="words-filter-chips">
+        <button class="chip active" data-filter="all">Все</button>
+        <button class="chip" data-filter="noun">Существительные</button>
+        <button class="chip" data-filter="adj">Прилагательные</button>
+        <button class="chip" data-filter="adv">Наречия</button>
+        <button class="chip" data-filter="phrase">Фразы</button>
+      </div>
+
+      <!-- Level filter -->
+      <div class="chips" id="words-level-chips">
+        <button class="chip" data-level="1">📗 Базовые</button>
+        <button class="chip active" data-level="2">📘 Алеф</button>
+        <button class="chip active" data-level="3">📙 Бет</button>
+        <button class="chip active" data-level="4">📕 Гимель</button>
+        <button class="chip" data-level="custom" id="custom-level-chip">⭐ Мои</button>
+      </div>
+
+      <!-- FLASHCARD MODE -->
+      <div id="mode-flash">
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="flash-progress" style="width:0%"></div>
+        </div>
+        <div style="text-align:right; font-size:12px; color:var(--text3); font-weight:700; margin-bottom:10px;" id="flash-counter">0 / 0</div>
+
+        <div class="flashcard-wrap">
+          <div class="flashcard" id="flashcard" onclick="flashReveal()">
+            <div class="flashcard-hint">Нажми чтобы открыть</div>
+            <div class="flashcard-label">Переведи на иврит:</div>
+            <div class="flashcard-main russian" id="flash-ru">—</div>
+            <div class="flashcard-trans hidden" id="flash-he"></div>
+            <div class="flashcard-extra hidden" id="flash-extra"></div>
+          </div>
+        </div>
+
+        <div class="sm2-btns hidden" id="sm2-btns">
+          <button class="sm2-btn sm2-again" onclick="sm2Answer(1)">
+            <span class="sm2-days">😣</span>
+            <span>Снова</span>
+            <span class="sm2-label">Не знал</span>
+          </button>
+          <button class="sm2-btn sm2-hard" onclick="sm2Answer(3)">
+            <span class="sm2-days">😅</span>
+            <span>Трудно</span>
+            <span class="sm2-label" id="sm2-hard-days"></span>
+          </button>
+          <button class="sm2-btn sm2-good" onclick="sm2Answer(5)">
+            <span class="sm2-days">😊</span>
+            <span>Знал</span>
+            <span class="sm2-label" id="sm2-good-days"></span>
+          </button>
+        </div>
+
+        <button class="btn btn-secondary" id="flash-already-known-btn" style="width:100%; margin-bottom:12px; font-size:11px; padding:8px;" onclick="markAsKnown()">
+          ✓ Уже знаю это слово — больше не показывать
+        </button>
+
+        <div id="flash-result-banner" class="hidden"></div>
+      </div>
+
+      <!-- QUIZ MODE -->
+      <div id="mode-quiz" class="hidden">
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="quiz-progress" style="width:0%"></div>
+        </div>
+        <div class="card" style="margin-bottom:12px;">
+          <div class="quiz-question">
+            <div class="label">Как будет на иврите?</div>
+            <div class="word" id="quiz-word">—</div>
+          </div>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div id="quiz-result-banner" class="hidden"></div>
+          <button class="btn btn-blue hidden" id="quiz-next-btn" onclick="quizNext()">Следующее →</button>
+        </div>
+      </div>
+
+      <!-- MATCH MODE -->
+      <div id="mode-match" class="hidden">
+        <div style="font-size:13px; font-weight:700; color:var(--text2); margin-bottom:10px;">
+          Соедини пары! <span id="match-score-label"></span>
+        </div>
+        <div class="match-grid" id="match-grid"></div>
+        <button class="btn btn-primary" onclick="startMatch()">🔄 Новая игра</button>
+      </div>
+    </div>
+
+    <!-- ══════════ ГЛАГОЛЫ ══════════ -->
+    <div class="section" id="tab-verbs">
+      <div class="section-title">Глаголы</div>
+      <div class="section-sub">По биньянам и временам</div>
+
+      <div class="chips" id="binyan-chips">
+        <button class="chip active" data-binyan="all">Все</button>
+        <button class="chip" data-binyan="פעל">פָּעַל</button>
+        <button class="chip" data-binyan="פיעל">פִּיעֵל</button>
+        <button class="chip" data-binyan="הפעיל">הִפְעִיל</button>
+        <button class="chip" data-binyan="נפעל">נִפְעַל</button>
+        <button class="chip" data-binyan="התפעל">הִתְפַּעֵל</button>
+      </div>
+
+      <div class="chips" id="tense-chips">
+        <button class="chip active" data-tense="all">Все времена</button>
+        <button class="chip" data-tense="past">עָבַר Прошлое</button>
+        <button class="chip" data-tense="present">הוֹוֶה Настоящее</button>
+        <button class="chip" data-tense="future">עָתִיד Будущее</button>
+      </div>
+
+      <div class="mode-selector">
+        <button class="mode-btn active" data-vmode="flash">🃏 Карточки</button>
+        <button class="mode-btn" data-vmode="table">📋 Таблица</button>
+        <button class="mode-btn" data-vmode="quiz">❓ Тест</button>
+      </div>
+
+      <!-- VERB FLASH -->
+      <div id="vmode-flash">
+        <div class="flashcard-wrap">
+          <div class="flashcard" id="vflashcard" onclick="vflashReveal()">
+            <div class="flashcard-hint">Нажми чтобы открыть</div>
+            <div class="flashcard-label" id="vflash-meta">Переведи:</div>
+            <div class="flashcard-main russian" id="vflash-ru">—</div>
+            <div class="flashcard-trans hidden" id="vflash-he"></div>
+          </div>
+        </div>
+        <div class="sm2-btns hidden" id="vsm2-btns">
+          <button class="sm2-btn sm2-again" onclick="vsm2Answer(1)">😣 Снова</button>
+          <button class="sm2-btn sm2-hard" onclick="vsm2Answer(3)">😅 Трудно</button>
+          <button class="sm2-btn sm2-good" onclick="vsm2Answer(5)">😊 Знал</button>
+        </div>
+      </div>
+
+      <!-- VERB TABLE -->
+      <div id="vmode-table" class="hidden">
+        <div class="card" id="verb-table-card">
+          <div class="card-title" id="verb-table-title">Выберите глагол</div>
+          <div id="verb-selector-list"></div>
+        </div>
+        <div class="card hidden" id="verb-conj-card">
+          <div class="card-title" id="verb-conj-title"></div>
+          <table class="verb-table" id="verb-conj-table"></table>
+        </div>
+      </div>
+
+      <!-- VERB QUIZ -->
+      <div id="vmode-quiz" class="hidden">
+        <div class="card">
+          <div class="quiz-question">
+            <div class="label" id="vquiz-label">Глагол</div>
+            <div class="word" id="vquiz-word">—</div>
+          </div>
+          <div class="quiz-options" id="vquiz-options"></div>
+          <div id="vquiz-result-banner" class="hidden"></div>
+          <button class="btn btn-blue hidden" id="vquiz-next-btn" onclick="vquizNext()">Следующее →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ КОРНИ ══════════ -->
+    <div class="section" id="tab-roots">
+      <div class="section-title">Корни שורשים</div>
+      <div class="section-sub">Семьи слов по корням</div>
+
+      <div class="mode-selector">
+        <button class="mode-btn active" data-rmode="browse">📖 Обзор</button>
+        <button class="mode-btn" data-rmode="quiz">❓ Угадай</button>
+      </div>
+
+      <!-- ROOT BROWSE -->
+      <div id="rmode-browse">
+        <div id="roots-list"></div>
+      </div>
+
+      <!-- ROOT QUIZ -->
+      <div id="rmode-quiz" class="hidden">
+        <div class="card">
+          <div class="quiz-question">
+            <div class="label">Какой корень у этого слова?</div>
+            <div class="word" id="rquiz-word" style="direction:rtl; font-size:28px;">—</div>
+            <div style="font-size:13px; color:var(--text3); font-weight:600; margin-top:4px;" id="rquiz-meaning">—</div>
+          </div>
+          <div class="quiz-options" id="rquiz-options" style="direction:rtl;"></div>
+          <div id="rquiz-result-banner" class="hidden"></div>
+          <button class="btn btn-blue hidden" id="rquiz-next-btn" onclick="rquizNext()">Следующий →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ ПРАКТИКА ══════════ -->
+    <div class="section" id="tab-practice">
+      <div class="section-title">Разговорные фразы</div>
+      <div class="section-sub">Реальные ситуации</div>
+
+      <div class="chips" id="practice-chips">
+        <button class="chip active" data-pcat="all">Все</button>
+        <button class="chip" data-pcat="greet">Приветствия</button>
+        <button class="chip" data-pcat="shop">Магазин</button>
+        <button class="chip" data-pcat="ask">Вопросы</button>
+        <button class="chip" data-pcat="feel">Чувства</button>
+        <button class="chip" data-pcat="time">Время</button>
+        <button class="chip" data-pcat="dir">Навигация</button>
+      </div>
+
+      <div id="phrases-list"></div>
+    </div>
+
+    <!-- ══════════ ПРОГРЕСС ══════════ -->
+    <div class="section" id="tab-progress">
+      <div class="section-title">Прогресс</div>
+      <div class="section-sub">Твоя статистика</div>
+
+      <div class="card">
+        <div class="card-title">Сегодня</div>
+        <div class="stat-row">
+          <span class="stat-label">🔥 Стрик</span>
+          <span class="stat-val" id="prog-streak">0 дней</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">⚡ XP сегодня</span>
+          <span class="stat-val" id="prog-xp-today">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">✅ Ответов сегодня</span>
+          <span class="stat-val" id="prog-today-answers">0</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Всего</div>
+        <div class="stat-row">
+          <span class="stat-label">⚡ Всего XP</span>
+          <span class="stat-val" id="prog-xp-total">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">📚 Изучено слов</span>
+          <span class="stat-val" id="prog-learned">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">✅ Всего ответов</span>
+          <span class="stat-val" id="prog-total-answers">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">🎯 Точность</span>
+          <span class="stat-val" id="prog-accuracy">—</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">SM-2 Очередь</div>
+        <div class="stat-row">
+          <span class="stat-label">🔔 Повторить сейчас</span>
+          <span class="stat-val" id="prog-due">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">🌱 Новые слова</span>
+          <span class="stat-val" id="prog-new">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">📅 На завтра</span>
+          <span class="stat-val" id="prog-tomorrow">0</span>
+        </div>
+      </div>
+
+      <button class="btn btn-secondary" style="width:100%; margin-top:4px;" onclick="if(confirm('Сбросить весь прогресс?')){resetProgress()}">🗑 Сбросить прогресс</button>
+    </div>
+
+    <!-- ══════════ НАСТРОЙКИ ══════════ -->
+    <div class="section" id="tab-settings">
+      <div class="section-title">Настройки</div>
+      <div class="section-sub">Импорт слов и управление</div>
+
+      <div class="card">
+        <div class="card-title">📥 Импорт слов</div>
+        <p style="font-size:13px; color:var(--text2); margin-bottom:12px; line-height:1.5;">
+          Загрузи свой список слов в одном из форматов:
+        </p>
+
+        <!-- Format tabs -->
+        <div class="mode-selector" id="import-format-tabs">
+          <button class="mode-btn active" data-fmt="csv">CSV</button>
+          <button class="mode-btn" data-fmt="json">JSON</button>
+          <button class="mode-btn" data-fmt="txt">Текст</button>
+        </div>
+
+        <div id="import-format-csv">
+          <p style="font-size:12px; color:var(--text3); margin-bottom:8px; line-height:1.5;">
+            Колонки: <strong>he, ru, type, level, cat</strong> (через запятую). Первая строка — заголовки.
+          </p>
+          <pre style="background:var(--bg2); padding:8px; border-radius:8px; font-size:11px; overflow-x:auto; margin-bottom:8px; direction:ltr;">he,ru,type,level,cat
+שָׁלוֹם,привет,phrase,1,
+מַחְשֵׁב,компьютер,noun,3,tech</pre>
+          <button class="btn btn-secondary btn-sm" onclick="downloadTemplate('csv')" style="width:100%; margin-bottom:8px;">⬇️ Скачать шаблон CSV</button>
+        </div>
+
+        <div id="import-format-json" class="hidden">
+          <p style="font-size:12px; color:var(--text3); margin-bottom:8px; line-height:1.5;">
+            Массив объектов с полями <strong>he, ru, type, level, cat</strong>.
+          </p>
+          <pre style="background:var(--bg2); padding:8px; border-radius:8px; font-size:11px; overflow-x:auto; margin-bottom:8px; direction:ltr;">[
+  {"he":"שָׁלוֹם","ru":"привет","type":"phrase","level":1},
+  {"he":"מַחְשֵׁב","ru":"компьютер","type":"noun","level":3,"cat":"tech"}
+]</pre>
+          <button class="btn btn-secondary btn-sm" onclick="downloadTemplate('json')" style="width:100%; margin-bottom:8px;">⬇️ Скачать шаблон JSON</button>
+        </div>
+
+        <div id="import-format-txt" class="hidden">
+          <p style="font-size:12px; color:var(--text3); margin-bottom:8px; line-height:1.5;">
+            Простой формат: <strong>иврит = русский</strong> (по строке на слово).
+          </p>
+          <pre style="background:var(--bg2); padding:8px; border-radius:8px; font-size:11px; overflow-x:auto; margin-bottom:8px; direction:ltr;">שָׁלוֹם = привет
+מַחְשֵׁב = компьютер
+לִכְתֹּב = писать</pre>
+        </div>
+
+        <input type="file" id="import-file" accept=".csv,.json,.txt" style="display:none;" />
+        <button class="btn btn-blue" onclick="document.getElementById('import-file').click()" style="width:100%;">
+          📁 Выбрать файл
+        </button>
+
+        <textarea id="import-paste" placeholder="...или вставь данные сюда" style="width:100%; min-height:100px; margin-top:10px; padding:10px; border-radius:10px; border:2px solid var(--border); font-family:monospace; font-size:12px;"></textarea>
+        <button class="btn btn-primary" onclick="importFromPaste()" style="width:100%; margin-top:8px;">
+          ⬆️ Импортировать из текста
+        </button>
+
+        <div id="import-result" class="hidden" style="margin-top:10px; padding:10px; border-radius:8px; font-size:13px; font-weight:700;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">⭐ Мои слова</div>
+        <div class="stat-row">
+          <span class="stat-label">Импортировано слов</span>
+          <span class="stat-val" id="custom-words-count">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Помечено как известные</span>
+          <span class="stat-val" id="known-words-count">0</span>
+        </div>
+        <button class="btn btn-secondary" style="width:100%; margin-top:10px;" onclick="exportData()">
+          💾 Экспортировать мои слова (JSON)
+        </button>
+        <button class="btn btn-secondary" style="width:100%; margin-top:6px;" onclick="if(confirm('Удалить все импортированные слова?')) clearCustomWords()">
+          🗑 Удалить импортированные слова
+        </button>
+        <button class="btn btn-secondary" style="width:100%; margin-top:6px;" onclick="if(confirm('Сбросить статус «уже знаю» для всех слов?')) clearKnownStatus()">
+          ↩️ Сбросить «уже знаю»
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">ℹ️ О приложении</div>
+        <p style="font-size:13px; color:var(--text2); line-height:1.6;">
+          <strong>Иврит Trainer</strong> — приложение для изучения иврита с алгоритмом интервального повторения SM-2.
+        </p>
+        <p style="font-size:12px; color:var(--text3); line-height:1.5; margin-top:8px;">
+          Встроено: <span id="info-words-count">—</span> слов · <span id="info-verbs-count">—</span> глаголов · <span id="info-roots-count">—</span> корней · <span id="info-phrases-count">—</span> фраз
+        </p>
+      </div>
+    </div>
+  </div>
+  <!-- NAV -->
+  <div class="nav">
+    <button class="nav-btn active" data-tab="words">
+      <span class="nav-icon">📚</span>
+      <span>Слова</span>
+    </button>
+    <button class="nav-btn" data-tab="verbs">
+      <span class="nav-icon">⚡</span>
+      <span>Глаголы</span>
+    </button>
+    <button class="nav-btn" data-tab="roots">
+      <span class="nav-icon">🌱</span>
+      <span>Корни</span>
+    </button>
+    <button class="nav-btn" data-tab="practice">
+      <span class="nav-icon">💬</span>
+      <span>Фразы</span>
+    </button>
+    <button class="nav-btn" data-tab="progress">
+      <span class="nav-icon">📊</span>
+      <span>Прогресс</span>
+    </button>
+    <button class="nav-btn" data-tab="settings">
+      <span class="nav-icon">⚙️</span>
+      <span>Импорт</span>
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════════════════
+
+const WORDS = [
+// ─────── LEVEL 1 — BASIC (kept from original, can be hidden) ───────
+{id:'b001', ru:'отец', he:'אַבָּא', type:'noun', level:1, cat:'family'},
+{id:'b002', ru:'мать', he:'אִמָּא', type:'noun', level:1, cat:'family'},
+{id:'b003', ru:'сын', he:'בֵּן', type:'noun', level:1, cat:'family'},
+{id:'b004', ru:'дочь', he:'בַּת', type:'noun', level:1, cat:'family'},
+{id:'b005', ru:'брат', he:'אָח', type:'noun', level:1, cat:'family'},
+{id:'b006', ru:'сестра', he:'אָחוֹת', type:'noun', level:1, cat:'family'},
+{id:'b007', ru:'дом', he:'בַּיִת', type:'noun', level:1, cat:'place'},
+{id:'b008', ru:'хороший', he:'טוֹב', type:'adj', level:1},
+{id:'b009', ru:'плохой', he:'רַע', type:'adj', level:1},
+{id:'b010', ru:'большой', he:'גָּדוֹל', type:'adj', level:1},
+{id:'b011', ru:'маленький', he:'קָטָן', type:'adj', level:1},
+{id:'b012', ru:'да', he:'כֵּן', type:'adv', level:1},
+{id:'b013', ru:'нет', he:'לֹא', type:'adv', level:1},
+{id:'b014', ru:'спасибо', he:'תּוֹדָה', type:'phrase', level:1},
+{id:'b015', ru:'пожалуйста', he:'בְּבַקָּשָׁה', type:'phrase', level:1},
+
+// ─────── LEVEL 2 — END OF ALEPH ───────
+// Family extended
+{id:'b101', ru:'муж', he:'בַּעַל', type:'noun', level:2, cat:'family'},
+{id:'b102', ru:'жена', he:'אִשָּׁה', type:'noun', level:2, cat:'family'},
+{id:'b103', ru:'родственник', he:'קָרוֹב מִשְׁפָּחָה', type:'noun', level:2, cat:'family'},
+{id:'b104', ru:'дядя', he:'דּוֹד', type:'noun', level:2, cat:'family'},
+{id:'b105', ru:'тётя', he:'דּוֹדָה', type:'noun', level:2, cat:'family'},
+{id:'b106', ru:'племянник', he:'אַחְיָן', type:'noun', level:2, cat:'family'},
+{id:'b107', ru:'двоюродный брат', he:'בֶּן דּוֹד', type:'noun', level:2, cat:'family'},
+{id:'b108', ru:'свекровь / тёща', he:'חָמוֹת', type:'noun', level:2, cat:'family'},
+{id:'b109', ru:'свёкор / тесть', he:'חָם', type:'noun', level:2, cat:'family'},
+{id:'b110', ru:'зять', he:'חָתָן', type:'noun', level:2, cat:'family'},
+{id:'b111', ru:'невестка', he:'כַּלָּה', type:'noun', level:2, cat:'family'},
+{id:'b112', ru:'близнецы', he:'תְּאוֹמִים', type:'noun', level:2, cat:'family'},
+{id:'b113', ru:'сосед', he:'שָׁכֵן', type:'noun', level:2, cat:'family'},
+{id:'b114', ru:'знакомый', he:'מַכָּר', type:'noun', level:2, cat:'family'},
+{id:'b115', ru:'друг (близкий)', he:'יָדִיד', type:'noun', level:2, cat:'family'},
+
+// Places extended
+{id:'b120', ru:'квартира', he:'דִּירָה', type:'noun', level:2, cat:'place'},
+{id:'b121', ru:'этаж', he:'קוֹמָה', type:'noun', level:2, cat:'place'},
+{id:'b122', ru:'крыша', he:'גַּג', type:'noun', level:2, cat:'place'},
+{id:'b123', ru:'двор', he:'חָצֵר', type:'noun', level:2, cat:'place'},
+{id:'b124', ru:'сад', he:'גַּן', type:'noun', level:2, cat:'place'},
+{id:'b125', ru:'парк', he:'פַּארְק', type:'noun', level:2, cat:'place'},
+{id:'b126', ru:'площадь', he:'כִּכָּר', type:'noun', level:2, cat:'place'},
+{id:'b127', ru:'перекрёсток', he:'צוֹמֶת', type:'noun', level:2, cat:'place'},
+{id:'b128', ru:'остановка', he:'תַּחֲנָה', type:'noun', level:2, cat:'place'},
+{id:'b129', ru:'аэропорт', he:'נְמַל תְּעוּפָה', type:'noun', level:2, cat:'place'},
+{id:'b130', ru:'вокзал', he:'תַּחֲנַת רַכֶּבֶת', type:'noun', level:2, cat:'place'},
+{id:'b131', ru:'банк', he:'בַּנְק', type:'noun', level:2, cat:'place'},
+{id:'b132', ru:'почта', he:'דֹּאַר', type:'noun', level:2, cat:'place'},
+{id:'b133', ru:'аптека', he:'בֵּית מִרְקַחַת', type:'noun', level:2, cat:'place'},
+{id:'b134', ru:'рынок', he:'שׁוּק', type:'noun', level:2, cat:'place'},
+{id:'b135', ru:'торговый центр', he:'קַנְיוֹן', type:'noun', level:2, cat:'place'},
+{id:'b136', ru:'кафе', he:'בֵּית קָפֶה', type:'noun', level:2, cat:'place'},
+{id:'b137', ru:'кинотеатр', he:'קוֹלְנוֹעַ', type:'noun', level:2, cat:'place'},
+{id:'b138', ru:'театр', he:'תֵּיאַטְרוֹן', type:'noun', level:2, cat:'place'},
+{id:'b139', ru:'музей', he:'מוּזֵיאוֹן', type:'noun', level:2, cat:'place'},
+{id:'b140', ru:'университет', he:'אוּנִיבֶרְסִיטָה', type:'noun', level:2, cat:'place'},
+{id:'b141', ru:'библиотека', he:'סִפְרִיָּה', type:'noun', level:2, cat:'place'},
+{id:'b142', ru:'офис', he:'מִשְׂרָד', type:'noun', level:2, cat:'place'},
+{id:'b143', ru:'фабрика / завод', he:'מִפְעָל', type:'noun', level:2, cat:'place'},
+{id:'b144', ru:'граница', he:'גְּבוּל', type:'noun', level:2, cat:'place'},
+{id:'b145', ru:'район / квартал', he:'שְׁכוּנָה', type:'noun', level:2, cat:'place'},
+{id:'b146', ru:'село / деревня', he:'כְּפָר', type:'noun', level:2, cat:'place'},
+{id:'b147', ru:'столица', he:'בִּירָה', type:'noun', level:2, cat:'place'},
+{id:'b148', ru:'мост', he:'גֶּשֶׁר', type:'noun', level:2, cat:'place'},
+{id:'b149', ru:'тротуар', he:'מִדְרָכָה', type:'noun', level:2, cat:'place'},
+
+// Body extended
+{id:'b160', ru:'лицо', he:'פָּנִים', type:'noun', level:2, cat:'body'},
+{id:'b161', ru:'волосы', he:'שֵׂעָר', type:'noun', level:2, cat:'body'},
+{id:'b162', ru:'зуб', he:'שֵׁן', type:'noun', level:2, cat:'body'},
+{id:'b163', ru:'язык (орган)', he:'לָשׁוֹן', type:'noun', level:2, cat:'body'},
+{id:'b164', ru:'нос', he:'אַף', type:'noun', level:2, cat:'body'},
+{id:'b165', ru:'шея', he:'צַוָּאר', type:'noun', level:2, cat:'body'},
+{id:'b166', ru:'плечо', he:'כָּתֵף', type:'noun', level:2, cat:'body'},
+{id:'b167', ru:'локоть', he:'מַרְפֵּק', type:'noun', level:2, cat:'body'},
+{id:'b168', ru:'колено', he:'בֶּרֶךְ', type:'noun', level:2, cat:'body'},
+{id:'b169', ru:'спина', he:'גַּב', type:'noun', level:2, cat:'body'},
+{id:'b170', ru:'живот', he:'בֶּטֶן', type:'noun', level:2, cat:'body'},
+{id:'b171', ru:'грудь', he:'חָזֶה', type:'noun', level:2, cat:'body'},
+{id:'b172', ru:'кость', he:'עֶצֶם', type:'noun', level:2, cat:'body'},
+{id:'b173', ru:'кожа', he:'עוֹר', type:'noun', level:2, cat:'body'},
+{id:'b174', ru:'кровь', he:'דָּם', type:'noun', level:2, cat:'body'},
+{id:'b175', ru:'мозг', he:'מוֹחַ', type:'noun', level:2, cat:'body'},
+{id:'b176', ru:'палец', he:'אֶצְבַּע', type:'noun', level:2, cat:'body'},
+{id:'b177', ru:'дыхание', he:'נְשִׁימָה', type:'noun', level:2, cat:'body'},
+{id:'b178', ru:'голос', he:'קוֹל', type:'noun', level:2, cat:'body'},
+
+// Food extended
+{id:'b190', ru:'завтрак', he:'אֲרוּחַת בֹּקֶר', type:'noun', level:2, cat:'food'},
+{id:'b191', ru:'обед', he:'אֲרוּחַת צָהֳרַיִם', type:'noun', level:2, cat:'food'},
+{id:'b192', ru:'ужин', he:'אֲרוּחַת עֶרֶב', type:'noun', level:2, cat:'food'},
+{id:'b193', ru:'сыр', he:'גְּבִינָה', type:'noun', level:2, cat:'food'},
+{id:'b194', ru:'масло (сливочное)', he:'חֶמְאָה', type:'noun', level:2, cat:'food'},
+{id:'b195', ru:'масло (растит.)', he:'שֶׁמֶן', type:'noun', level:2, cat:'food'},
+{id:'b196', ru:'сахар', he:'סוּכָּר', type:'noun', level:2, cat:'food'},
+{id:'b197', ru:'соль', he:'מֶלַח', type:'noun', level:2, cat:'food'},
+{id:'b198', ru:'перец', he:'פִּלְפֵּל', type:'noun', level:2, cat:'food'},
+{id:'b199', ru:'овощи', he:'יְרָקוֹת', type:'noun', level:2, cat:'food'},
+{id:'b200', ru:'фрукты', he:'פֵּירוֹת', type:'noun', level:2, cat:'food'},
+{id:'b201', ru:'яблоко', he:'תַּפּוּחַ', type:'noun', level:2, cat:'food'},
+{id:'b202', ru:'апельсин', he:'תַּפּוּז', type:'noun', level:2, cat:'food'},
+{id:'b203', ru:'банан', he:'בָּנָנָה', type:'noun', level:2, cat:'food'},
+{id:'b204', ru:'виноград', he:'עֲנָבִים', type:'noun', level:2, cat:'food'},
+{id:'b205', ru:'арбуз', he:'אֲבַטִּיחַ', type:'noun', level:2, cat:'food'},
+{id:'b206', ru:'помидор', he:'עַגְבָנִיָּה', type:'noun', level:2, cat:'food'},
+{id:'b207', ru:'огурец', he:'מְלָפְפוֹן', type:'noun', level:2, cat:'food'},
+{id:'b208', ru:'картофель', he:'תַּפּוּחַ אֲדָמָה', type:'noun', level:2, cat:'food'},
+{id:'b209', ru:'лук', he:'בָּצָל', type:'noun', level:2, cat:'food'},
+{id:'b210', ru:'чеснок', he:'שׁוּם', type:'noun', level:2, cat:'food'},
+{id:'b211', ru:'курица', he:'עוֹף', type:'noun', level:2, cat:'food'},
+{id:'b212', ru:'говядина', he:'בְּשַׂר בָּקָר', type:'noun', level:2, cat:'food'},
+{id:'b213', ru:'рис', he:'אֹרֶז', type:'noun', level:2, cat:'food'},
+{id:'b214', ru:'тесто', he:'בָּצֵק', type:'noun', level:2, cat:'food'},
+{id:'b215', ru:'торт', he:'עוּגָה', type:'noun', level:2, cat:'food'},
+{id:'b216', ru:'мороженое', he:'גְּלִידָה', type:'noun', level:2, cat:'food'},
+{id:'b217', ru:'шоколад', he:'שׁוֹקוֹלָד', type:'noun', level:2, cat:'food'},
+{id:'b218', ru:'сок', he:'מִיץ', type:'noun', level:2, cat:'food'},
+{id:'b219', ru:'вино', he:'יַיִן', type:'noun', level:2, cat:'food'},
+{id:'b220', ru:'пиво', he:'בִּירָה', type:'noun', level:2, cat:'food'},
+
+// ─────── LEVEL 3 — BET (intermediate) ───────
+// Abstract concepts
+{id:'b300', ru:'возможность', he:'אֶפְשָׁרוּת', type:'noun', level:3, cat:'abstract'},
+{id:'b301', ru:'необходимость', he:'צֹרֶךְ', type:'noun', level:3, cat:'abstract'},
+{id:'b302', ru:'причина', he:'סִיבָּה', type:'noun', level:3, cat:'abstract'},
+{id:'b303', ru:'следствие / результат', he:'תּוֹצָאָה', type:'noun', level:3, cat:'abstract'},
+{id:'b304', ru:'цель', he:'מַטָּרָה', type:'noun', level:3, cat:'abstract'},
+{id:'b305', ru:'смысл / значение', he:'מַשְׁמָעוּת', type:'noun', level:3, cat:'abstract'},
+{id:'b306', ru:'важность', he:'חֲשִׁיבוּת', type:'noun', level:3, cat:'abstract'},
+{id:'b307', ru:'разница', he:'הֶבְדֵּל', type:'noun', level:3, cat:'abstract'},
+{id:'b308', ru:'сходство', he:'דִּמְיוֹן', type:'noun', level:3, cat:'abstract'},
+{id:'b309', ru:'выбор', he:'בְּחִירָה', type:'noun', level:3, cat:'abstract'},
+{id:'b310', ru:'решение', he:'הַחְלָטָה', type:'noun', level:3, cat:'abstract'},
+{id:'b311', ru:'мнение', he:'דֵּעָה', type:'noun', level:3, cat:'abstract'},
+{id:'b312', ru:'идея', he:'רַעְיוֹן', type:'noun', level:3, cat:'abstract'},
+{id:'b313', ru:'мечта', he:'חֲלוֹם', type:'noun', level:3, cat:'abstract'},
+{id:'b314', ru:'надежда', he:'תִּקְוָה', type:'noun', level:3, cat:'abstract'},
+{id:'b315', ru:'правда', he:'אֱמֶת', type:'noun', level:3, cat:'abstract'},
+{id:'b316', ru:'ложь', he:'שֶׁקֶר', type:'noun', level:3, cat:'abstract'},
+{id:'b317', ru:'успех', he:'הַצְלָחָה', type:'noun', level:3, cat:'abstract'},
+{id:'b318', ru:'неудача', he:'כִּשָּׁלוֹן', type:'noun', level:3, cat:'abstract'},
+{id:'b319', ru:'опыт', he:'נִסָּיוֹן', type:'noun', level:3, cat:'abstract'},
+{id:'b320', ru:'попытка', he:'נִסָּיוֹן', type:'noun', level:3, cat:'abstract'},
+{id:'b321', ru:'ошибка', he:'טָעוּת', type:'noun', level:3, cat:'abstract'},
+{id:'b322', ru:'правило', he:'כְּלָל', type:'noun', level:3, cat:'abstract'},
+{id:'b323', ru:'закон', he:'חֹק', type:'noun', level:3, cat:'abstract'},
+{id:'b324', ru:'свобода', he:'חוֹפֶשׁ', type:'noun', level:3, cat:'abstract'},
+{id:'b325', ru:'безопасность', he:'בִּטָּחוֹן', type:'noun', level:3, cat:'abstract'},
+{id:'b326', ru:'опасность', he:'סַכָּנָה', type:'noun', level:3, cat:'abstract'},
+{id:'b327', ru:'риск', he:'סִיכּוּן', type:'noun', level:3, cat:'abstract'},
+{id:'b328', ru:'возможность / шанс', he:'הִזְדַּמְּנוּת', type:'noun', level:3, cat:'abstract'},
+{id:'b329', ru:'преимущество', he:'יִתְרוֹן', type:'noun', level:3, cat:'abstract'},
+{id:'b330', ru:'недостаток', he:'חִסָּרוֹן', type:'noun', level:3, cat:'abstract'},
+{id:'b331', ru:'качество', he:'אֵיכוּת', type:'noun', level:3, cat:'abstract'},
+{id:'b332', ru:'количество', he:'כַּמּוּת', type:'noun', level:3, cat:'abstract'},
+{id:'b333', ru:'часть', he:'חֵלֶק', type:'noun', level:3, cat:'abstract'},
+{id:'b334', ru:'целое', he:'שָׁלֵם', type:'noun', level:3, cat:'abstract'},
+{id:'b335', ru:'процент', he:'אָחוּז', type:'noun', level:3, cat:'abstract'},
+{id:'b336', ru:'число', he:'מִסְפָּר', type:'noun', level:3, cat:'abstract'},
+{id:'b337', ru:'размер', he:'גֹּדֶל', type:'noun', level:3, cat:'abstract'},
+{id:'b338', ru:'вес', he:'מִשְׁקָל', type:'noun', level:3, cat:'abstract'},
+{id:'b339', ru:'высота', he:'גֹּבַהּ', type:'noun', level:3, cat:'abstract'},
+{id:'b340', ru:'глубина', he:'עֹמֶק', type:'noun', level:3, cat:'abstract'},
+{id:'b341', ru:'ширина', he:'רֹחַב', type:'noun', level:3, cat:'abstract'},
+{id:'b342', ru:'длина', he:'אֹרֶךְ', type:'noun', level:3, cat:'abstract'},
+{id:'b343', ru:'скорость', he:'מְהִירוּת', type:'noun', level:3, cat:'abstract'},
+{id:'b344', ru:'расстояние', he:'מֶרְחָק', type:'noun', level:3, cat:'abstract'},
+{id:'b345', ru:'направление', he:'כִּוּוּן', type:'noun', level:3, cat:'abstract'},
+
+// Society / work
+{id:'b400', ru:'правительство', he:'מֶמְשָׁלָה', type:'noun', level:3, cat:'society'},
+{id:'b401', ru:'политика', he:'פּוֹלִיטִיקָה', type:'noun', level:3, cat:'society'},
+{id:'b402', ru:'политик', he:'פּוֹלִיטִיקַאי', type:'noun', level:3, cat:'society'},
+{id:'b403', ru:'президент', he:'נָשִׂיא', type:'noun', level:3, cat:'society'},
+{id:'b404', ru:'премьер-министр', he:'רֹאשׁ מֶמְשָׁלָה', type:'noun', level:3, cat:'society'},
+{id:'b405', ru:'министр', he:'שַׂר', type:'noun', level:3, cat:'society'},
+{id:'b406', ru:'депутат кнессета', he:'חֲבֵר כְּנֶסֶת', type:'noun', level:3, cat:'society'},
+{id:'b407', ru:'выборы', he:'בְּחִירוֹת', type:'noun', level:3, cat:'society'},
+{id:'b408', ru:'голос (на выборах)', he:'קוֹל', type:'noun', level:3, cat:'society'},
+{id:'b409', ru:'партия', he:'מִפְלָגָה', type:'noun', level:3, cat:'society'},
+{id:'b410', ru:'демократия', he:'דֶּמוֹקְרַטְיָה', type:'noun', level:3, cat:'society'},
+{id:'b411', ru:'общество', he:'חֶבְרָה', type:'noun', level:3, cat:'society'},
+{id:'b412', ru:'население', he:'אוּכְלוּסִיָּה', type:'noun', level:3, cat:'society'},
+{id:'b413', ru:'гражданин', he:'אֶזְרָח', type:'noun', level:3, cat:'society'},
+{id:'b414', ru:'гражданство', he:'אֶזְרָחוּת', type:'noun', level:3, cat:'society'},
+{id:'b415', ru:'иммиграция (алия)', he:'עֲלִיָּה', type:'noun', level:3, cat:'society'},
+{id:'b416', ru:'новый репатриант', he:'עוֹלֶה חָדָשׁ', type:'noun', level:3, cat:'society'},
+{id:'b417', ru:'удостоверение личности', he:'תְּעוּדַת זֶהוּת', type:'noun', level:3, cat:'society'},
+{id:'b418', ru:'паспорт', he:'דַּרְכּוֹן', type:'noun', level:3, cat:'society'},
+{id:'b419', ru:'виза', he:'אַשְׁרָה', type:'noun', level:3, cat:'society'},
+{id:'b420', ru:'налог', he:'מַס', type:'noun', level:3, cat:'society'},
+{id:'b421', ru:'зарплата', he:'מַשְׂכֹּרֶת', type:'noun', level:3, cat:'society'},
+{id:'b422', ru:'безработица', he:'אַבְטָלָה', type:'noun', level:3, cat:'society'},
+{id:'b423', ru:'отпуск', he:'חוּפְשָׁה', type:'noun', level:3, cat:'society'},
+{id:'b424', ru:'больничный', he:'יוֹם מַחֲלָה', type:'noun', level:3, cat:'society'},
+{id:'b425', ru:'договор', he:'חוֹזֶה', type:'noun', level:3, cat:'society'},
+{id:'b426', ru:'счёт (фактура)', he:'חֶשְׁבּוֹנִית', type:'noun', level:3, cat:'society'},
+{id:'b427', ru:'квитанция', he:'קַבָּלָה', type:'noun', level:3, cat:'society'},
+{id:'b428', ru:'банковский счёт', he:'חֶשְׁבּוֹן בַּנְק', type:'noun', level:3, cat:'society'},
+{id:'b429', ru:'кредит', he:'הַלְוָאָה', type:'noun', level:3, cat:'society'},
+{id:'b430', ru:'долг', he:'חוֹב', type:'noun', level:3, cat:'society'},
+{id:'b431', ru:'страховка', he:'בִּיטּוּחַ', type:'noun', level:3, cat:'society'},
+{id:'b432', ru:'квартплата', he:'שְׂכַר דִּירָה', type:'noun', level:3, cat:'society'},
+{id:'b433', ru:'арендатор', he:'שׂוֹכֵר', type:'noun', level:3, cat:'society'},
+{id:'b434', ru:'хозяин (дома)', he:'בַּעַל הַבַּיִת', type:'noun', level:3, cat:'society'},
+{id:'b435', ru:'клиент', he:'לָקוֹחַ', type:'noun', level:3, cat:'society'},
+{id:'b436', ru:'служба / сервис', he:'שֵׁירוּת', type:'noun', level:3, cat:'society'},
+{id:'b437', ru:'продукт', he:'מוּצָר', type:'noun', level:3, cat:'society'},
+{id:'b438', ru:'компания / фирма', he:'חֶבְרָה', type:'noun', level:3, cat:'society'},
+{id:'b439', ru:'сотрудник', he:'עוֹבֵד', type:'noun', level:3, cat:'society'},
+{id:'b440', ru:'начальник', he:'מְנַהֵל', type:'noun', level:3, cat:'society'},
+{id:'b441', ru:'коллега', he:'עָמִית', type:'noun', level:3, cat:'society'},
+{id:'b442', ru:'встреча / собрание', he:'פְּגִישָׁה', type:'noun', level:3, cat:'society'},
+{id:'b443', ru:'совещание', he:'יְשִׁיבָה', type:'noun', level:3, cat:'society'},
+{id:'b444', ru:'презентация', he:'מַצָּגֶת', type:'noun', level:3, cat:'society'},
+{id:'b445', ru:'отчёт', he:'דּוּ"חַ', type:'noun', level:3, cat:'society'},
+{id:'b446', ru:'проект', he:'פְּרוֹיֵקְט', type:'noun', level:3, cat:'society'},
+{id:'b447', ru:'задание / задача', he:'מְשִׂימָה', type:'noun', level:3, cat:'society'},
+{id:'b448', ru:'срок', he:'מוֹעֵד', type:'noun', level:3, cat:'society'},
+{id:'b449', ru:'дедлайн', he:'תַּאֲרִיךְ יַעַד', type:'noun', level:3, cat:'society'},
+
+// Adjectives — abstract / advanced
+{id:'b500', ru:'возможный', he:'אֶפְשָׁרִי', type:'adj', level:3},
+{id:'b501', ru:'невозможный', he:'בִּלְתִּי אֶפְשָׁרִי', type:'adj', level:3},
+{id:'b502', ru:'необходимый', he:'הֶכְרֵחִי', type:'adj', level:3},
+{id:'b503', ru:'важный', he:'חָשׁוּב', type:'adj', level:3},
+{id:'b504', ru:'неважный', he:'לֹא חָשׁוּב', type:'adj', level:3},
+{id:'b505', ru:'известный', he:'יָדוּעַ', type:'adj', level:3},
+{id:'b506', ru:'знаменитый', he:'מְפֻרְסָם', type:'adj', level:3},
+{id:'b507', ru:'особенный', he:'מְיֻחָד', type:'adj', level:3},
+{id:'b508', ru:'обычный', he:'רָגִיל', type:'adj', level:3},
+{id:'b509', ru:'странный', he:'מוּזָר', type:'adj', level:3},
+{id:'b510', ru:'удивительный', he:'מַפְתִּיעַ', type:'adj', level:3},
+{id:'b511', ru:'интересный', he:'מְעַנְיֵן', type:'adj', level:3},
+{id:'b512', ru:'скучный', he:'מְשַׁעֲמֵם', type:'adj', level:3},
+{id:'b513', ru:'смешной', he:'מַצְחִיק', type:'adj', level:3},
+{id:'b514', ru:'серьёзный', he:'רְצִינִי', type:'adj', level:3},
+{id:'b515', ru:'весёлый', he:'עַלִּיז', type:'adj', level:3},
+{id:'b516', ru:'грустный', he:'עָצוּב', type:'adj', level:3},
+{id:'b517', ru:'злой', he:'כּוֹעֵס', type:'adj', level:3},
+{id:'b518', ru:'нервный', he:'עַצְבָּנִי', type:'adj', level:3},
+{id:'b519', ru:'спокойный', he:'רָגוּעַ', type:'adj', level:3},
+{id:'b520', ru:'уверенный', he:'בָּטוּחַ', type:'adj', level:3},
+{id:'b521', ru:'неуверенный', he:'לֹא בָּטוּחַ', type:'adj', level:3},
+{id:'b522', ru:'умный', he:'חָכָם', type:'adj', level:3},
+{id:'b523', ru:'глупый', he:'טִיפֵּשׁ', type:'adj', level:3},
+{id:'b524', ru:'талантливый', he:'מוּכְשָׁר', type:'adj', level:3},
+{id:'b525', ru:'опытный', he:'מְנֻסֶּה', type:'adj', level:3},
+{id:'b526', ru:'профессиональный', he:'מִקְצוֹעִי', type:'adj', level:3},
+{id:'b527', ru:'любительский', he:'חוֹבְבָנִי', type:'adj', level:3},
+{id:'b528', ru:'успешный', he:'מַצְלִיחַ', type:'adj', level:3},
+{id:'b529', ru:'богатый', he:'עָשִׁיר', type:'adj', level:3},
+{id:'b530', ru:'бедный', he:'עָנִי', type:'adj', level:3},
+{id:'b531', ru:'здоровый', he:'בָּרִיא', type:'adj', level:3},
+{id:'b532', ru:'больной', he:'חוֹלֶה', type:'adj', level:3},
+{id:'b533', ru:'сильный', he:'חָזָק', type:'adj', level:3},
+{id:'b534', ru:'слабый', he:'חַלָּשׁ', type:'adj', level:3},
+{id:'b535', ru:'мягкий', he:'רַךְ', type:'adj', level:3},
+{id:'b536', ru:'твёрдый', he:'קָשֶׁה', type:'adj', level:3},
+{id:'b537', ru:'мокрый', he:'רָטוֹב', type:'adj', level:3},
+{id:'b538', ru:'сухой', he:'יָבֵשׁ', type:'adj', level:3},
+{id:'b539', ru:'чистый', he:'נָקִי', type:'adj', level:3},
+{id:'b540', ru:'грязный', he:'מְלֻכְלָךְ', type:'adj', level:3},
+{id:'b541', ru:'острый', he:'חַד', type:'adj', level:3},
+{id:'b542', ru:'тупой (о ноже)', he:'קֵהֶה', type:'adj', level:3},
+{id:'b543', ru:'сладкий', he:'מָתוֹק', type:'adj', level:3},
+{id:'b544', ru:'горький', he:'מַר', type:'adj', level:3},
+{id:'b545', ru:'кислый', he:'חָמוּץ', type:'adj', level:3},
+{id:'b546', ru:'солёный', he:'מָלוּחַ', type:'adj', level:3},
+{id:'b547', ru:'острый (о вкусе)', he:'חָרִיף', type:'adj', level:3},
+{id:'b548', ru:'свежий', he:'טָרִי', type:'adj', level:3},
+{id:'b549', ru:'испорченный', he:'מְקֻלְקָל', type:'adj', level:3},
+{id:'b550', ru:'полный', he:'מָלֵא', type:'adj', level:3},
+{id:'b551', ru:'пустой', he:'רֵיק', type:'adj', level:3},
+{id:'b552', ru:'открытый', he:'פָּתוּחַ', type:'adj', level:3},
+{id:'b553', ru:'закрытый', he:'סָגוּר', type:'adj', level:3},
+{id:'b554', ru:'свободный', he:'פָּנוּי', type:'adj', level:3},
+{id:'b555', ru:'занятый', he:'תָּפוּס', type:'adj', level:3},
+{id:'b556', ru:'возможно (наречие)', he:'יִתָּכֵן', type:'adv', level:3},
+{id:'b557', ru:'обязательно', he:'בְּהֶכְרֵחַ', type:'adv', level:3},
+{id:'b558', ru:'на самом деле', he:'בֶּאֱמֶת', type:'adv', level:3},
+{id:'b559', ru:'кстати', he:'דֶּרֶךְ אַגַּב', type:'adv', level:3},
+{id:'b560', ru:'наоборот', he:'לְהֵפֶךְ', type:'adv', level:3},
+{id:'b561', ru:'кроме того', he:'בְּנוֹסָף', type:'adv', level:3},
+{id:'b562', ru:'однако', he:'אֲבָל', type:'adv', level:3},
+{id:'b563', ru:'тем не менее', he:'אַף עַל פִּי כֵן', type:'adv', level:3},
+{id:'b564', ru:'примерно', he:'בְּעֵרֶךְ', type:'adv', level:3},
+{id:'b565', ru:'точно', he:'בְּדִיּוּק', type:'adv', level:3},
+{id:'b566', ru:'почти', he:'כִּמְעַט', type:'adv', level:3},
+{id:'b567', ru:'едва', he:'בְּקֹשִׁי', type:'adv', level:3},
+{id:'b568', ru:'наверное', he:'כַּנִּרְאֶה', type:'adv', level:3},
+{id:'b569', ru:'специально', he:'בְּמִיוּחָד', type:'adv', level:3},
+{id:'b570', ru:'случайно', he:'בְּמִקְרֶה', type:'adv', level:3},
+{id:'b571', ru:'обычно', he:'בְּדֶרֶךְ כְּלָל', type:'adv', level:3},
+{id:'b572', ru:'редко', he:'לְעִתִּים רְחוֹקוֹת', type:'adv', level:3},
+{id:'b573', ru:'часто', he:'לְעִתִּים קְרוֹבוֹת', type:'adv', level:3},
+{id:'b574', ru:'иногда', he:'לִפְעָמִים', type:'adv', level:3},
+{id:'b575', ru:'всегда', he:'תָּמִיד', type:'adv', level:3},
+{id:'b576', ru:'никогда', he:'אַף פַּעַם לֹא', type:'adv', level:3},
+{id:'b577', ru:'между прочим', he:'אַגַּב', type:'adv', level:3},
+{id:'b578', ru:'наконец', he:'סוֹף סוֹף', type:'adv', level:3},
+{id:'b579', ru:'сразу', he:'מִיָּד', type:'adv', level:3},
+{id:'b580', ru:'постепенно', he:'בְּהַדְרָגָה', type:'adv', level:3},
+{id:'b581', ru:'внезапно', he:'פִּתְאוֹם', type:'adv', level:3},
+{id:'b582', ru:'снова', he:'שׁוּב', type:'adv', level:3},
+{id:'b583', ru:'снова и снова', he:'שׁוּב וָשׁוּב', type:'adv', level:3},
+{id:'b584', ru:'до тех пор', he:'עַד אָז', type:'adv', level:3},
+{id:'b585', ru:'с тех пор', he:'מֵאָז', type:'adv', level:3},
+{id:'b586', ru:'недавно', he:'לֹא מִזְּמַן', type:'adv', level:3},
+{id:'b587', ru:'давно', he:'מִזְּמַן', type:'adv', level:3},
+{id:'b588', ru:'в течение', he:'בְּמֶשֶׁךְ', type:'adv', level:3},
+{id:'b589', ru:'во время', he:'בִּזְמַן', type:'adv', level:3},
+{id:'b590', ru:'после', he:'אַחֲרֵי', type:'adv', level:3},
+{id:'b591', ru:'до того как', he:'לִפְנֵי', type:'adv', level:3},
+
+// Health & emotions
+{id:'b600', ru:'здоровье', he:'בְּרִיאוּת', type:'noun', level:3, cat:'health'},
+{id:'b601', ru:'болезнь', he:'מַחֲלָה', type:'noun', level:3, cat:'health'},
+{id:'b602', ru:'врач', he:'רוֹפֵא', type:'noun', level:3, cat:'health'},
+{id:'b603', ru:'медсестра', he:'אָחוֹת', type:'noun', level:3, cat:'health'},
+{id:'b604', ru:'пациент', he:'מְטוּפָּל', type:'noun', level:3, cat:'health'},
+{id:'b605', ru:'лекарство', he:'תְּרוּפָה', type:'noun', level:3, cat:'health'},
+{id:'b606', ru:'рецепт (мед)', he:'מִרְשָׁם', type:'noun', level:3, cat:'health'},
+{id:'b607', ru:'операция (мед)', he:'נִיתּוּחַ', type:'noun', level:3, cat:'health'},
+{id:'b608', ru:'лечение', he:'טִיפּוּל', type:'noun', level:3, cat:'health'},
+{id:'b609', ru:'температура (тела)', he:'חוֹם', type:'noun', level:3, cat:'health'},
+{id:'b610', ru:'кашель', he:'שִׁעוּל', type:'noun', level:3, cat:'health'},
+{id:'b611', ru:'насморк', he:'נַזֶּלֶת', type:'noun', level:3, cat:'health'},
+{id:'b612', ru:'грипп', he:'שַׁפַּעַת', type:'noun', level:3, cat:'health'},
+{id:'b613', ru:'боль', he:'כְּאֵב', type:'noun', level:3, cat:'health'},
+{id:'b614', ru:'головная боль', he:'כְּאֵב רֹאשׁ', type:'noun', level:3, cat:'health'},
+{id:'b615', ru:'аллергия', he:'אַלֶּרְגְּיָה', type:'noun', level:3, cat:'health'},
+{id:'b616', ru:'диета', he:'דִּיאֵטָה', type:'noun', level:3, cat:'health'},
+{id:'b617', ru:'спорт', he:'סְפּוֹרְט', type:'noun', level:3, cat:'health'},
+{id:'b618', ru:'упражнение', he:'תַּרְגִּיל', type:'noun', level:3, cat:'health'},
+{id:'b619', ru:'стресс', he:'לַחַץ', type:'noun', level:3, cat:'health'},
+{id:'b620', ru:'усталость', he:'עֲיֵפוּת', type:'noun', level:3, cat:'health'},
+{id:'b621', ru:'настроение', he:'מַצַּב רוּחַ', type:'noun', level:3, cat:'health'},
+{id:'b622', ru:'чувство', he:'הַרְגָּשָׁה', type:'noun', level:3, cat:'health'},
+{id:'b623', ru:'эмоция', he:'רֶגֶשׁ', type:'noun', level:3, cat:'health'},
+{id:'b624', ru:'радость', he:'שִׂמְחָה', type:'noun', level:3, cat:'health'},
+{id:'b625', ru:'грусть', he:'עֶצֶב', type:'noun', level:3, cat:'health'},
+{id:'b626', ru:'злость', he:'כַּעַס', type:'noun', level:3, cat:'health'},
+{id:'b627', ru:'страх', he:'פַּחַד', type:'noun', level:3, cat:'health'},
+{id:'b628', ru:'удивление', he:'הַפְתָּעָה', type:'noun', level:3, cat:'health'},
+{id:'b629', ru:'разочарование', he:'אַכְזָבָה', type:'noun', level:3, cat:'health'},
+{id:'b630', ru:'гордость', he:'גַּאֲוָה', type:'noun', level:3, cat:'health'},
+{id:'b631', ru:'стыд', he:'בּוּשָׁה', type:'noun', level:3, cat:'health'},
+{id:'b632', ru:'ревность', he:'קִנְאָה', type:'noun', level:3, cat:'health'},
+{id:'b633', ru:'тоска / скука', he:'שִׁעֲמוּם', type:'noun', level:3, cat:'health'},
+{id:'b634', ru:'ностальгия', he:'גַּעְגּוּעִים', type:'noun', level:3, cat:'health'},
+{id:'b635', ru:'любовь', he:'אַהֲבָה', type:'noun', level:3, cat:'health'},
+{id:'b636', ru:'дружба', he:'יְדִידוּת', type:'noun', level:3, cat:'health'},
+{id:'b637', ru:'отношения', he:'יַחֲסִים', type:'noun', level:3, cat:'health'},
+{id:'b638', ru:'характер', he:'אֹפִי', type:'noun', level:3, cat:'health'},
+{id:'b639', ru:'личность', he:'אִישִׁיוּת', type:'noun', level:3, cat:'health'},
+
+// Education / culture
+{id:'b700', ru:'знание', he:'יֶדַע', type:'noun', level:3, cat:'edu'},
+{id:'b701', ru:'образование', he:'הַשְׂכָּלָה', type:'noun', level:3, cat:'edu'},
+{id:'b702', ru:'учёба', he:'לִימּוּדִים', type:'noun', level:3, cat:'edu'},
+{id:'b703', ru:'студент', he:'סְטוּדֶנְט', type:'noun', level:3, cat:'edu'},
+{id:'b704', ru:'учитель', he:'מוֹרֶה', type:'noun', level:3, cat:'edu'},
+{id:'b705', ru:'преподаватель', he:'מַרְצֶה', type:'noun', level:3, cat:'edu'},
+{id:'b706', ru:'класс (ученики)', he:'כִּתָּה', type:'noun', level:3, cat:'edu'},
+{id:'b707', ru:'урок', he:'שִׁעוּר', type:'noun', level:3, cat:'edu'},
+{id:'b708', ru:'лекция', he:'הַרְצָאָה', type:'noun', level:3, cat:'edu'},
+{id:'b709', ru:'экзамен', he:'בְּחִינָה', type:'noun', level:3, cat:'edu'},
+{id:'b710', ru:'оценка', he:'צִיוּן', type:'noun', level:3, cat:'edu'},
+{id:'b711', ru:'диплом', he:'תְּעוּדָה', type:'noun', level:3, cat:'edu'},
+{id:'b712', ru:'степень (образ)', he:'תֹּאַר', type:'noun', level:3, cat:'edu'},
+{id:'b713', ru:'факультет', he:'פָקוּלְטָה', type:'noun', level:3, cat:'edu'},
+{id:'b714', ru:'специальность', he:'מִקְצוֹעַ', type:'noun', level:3, cat:'edu'},
+{id:'b715', ru:'исследование', he:'מֶחְקָר', type:'noun', level:3, cat:'edu'},
+{id:'b716', ru:'статья', he:'מַאֲמָר', type:'noun', level:3, cat:'edu'},
+{id:'b717', ru:'газета', he:'עִיתּוֹן', type:'noun', level:3, cat:'edu'},
+{id:'b718', ru:'журнал', he:'מַגָּזִין', type:'noun', level:3, cat:'edu'},
+{id:'b719', ru:'новости', he:'חֲדָשׁוֹת', type:'noun', level:3, cat:'edu'},
+{id:'b720', ru:'журналист', he:'עִיתּוֹנַאי', type:'noun', level:3, cat:'edu'},
+{id:'b721', ru:'писатель', he:'סוֹפֵר', type:'noun', level:3, cat:'edu'},
+{id:'b722', ru:'поэт', he:'מְשׁוֹרֵר', type:'noun', level:3, cat:'edu'},
+{id:'b723', ru:'роман (книга)', he:'רוֹמָן', type:'noun', level:3, cat:'edu'},
+{id:'b724', ru:'стихотворение', he:'שִׁיר', type:'noun', level:3, cat:'edu'},
+{id:'b725', ru:'песня', he:'שִׁיר', type:'noun', level:3, cat:'edu'},
+{id:'b726', ru:'певец', he:'זַמָּר', type:'noun', level:3, cat:'edu'},
+{id:'b727', ru:'актёр', he:'שַׂחְקָן', type:'noun', level:3, cat:'edu'},
+{id:'b728', ru:'фильм', he:'סֶרֶט', type:'noun', level:3, cat:'edu'},
+{id:'b729', ru:'спектакль', he:'הַצָּגָה', type:'noun', level:3, cat:'edu'},
+{id:'b730', ru:'концерт', he:'קוֹנְצֶרְט', type:'noun', level:3, cat:'edu'},
+{id:'b731', ru:'выставка', he:'תַּעֲרוּכָה', type:'noun', level:3, cat:'edu'},
+{id:'b732', ru:'искусство', he:'אָמָּנוּת', type:'noun', level:3, cat:'edu'},
+{id:'b733', ru:'культура', he:'תַּרְבּוּת', type:'noun', level:3, cat:'edu'},
+{id:'b734', ru:'история', he:'הִיסְטוֹרְיָה', type:'noun', level:3, cat:'edu'},
+{id:'b735', ru:'наука', he:'מַדָּע', type:'noun', level:3, cat:'edu'},
+{id:'b736', ru:'технология', he:'טֶכְנוֹלוֹגְיָה', type:'noun', level:3, cat:'edu'},
+{id:'b737', ru:'компьютер', he:'מַחְשֵׁב', type:'noun', level:3, cat:'edu'},
+{id:'b738', ru:'интернет', he:'אִינְטֶרְנֶט', type:'noun', level:3, cat:'edu'},
+{id:'b739', ru:'программа (приложение)', he:'תּוֹכְנָה', type:'noun', level:3, cat:'edu'},
+{id:'b740', ru:'приложение (моб.)', he:'אַפְלִיקַצְיָה', type:'noun', level:3, cat:'edu'},
+
+// ─────── LEVEL 4 — GIMEL (advanced) ───────
+{id:'b800', ru:'предположение', he:'הַשְׁעָרָה', type:'noun', level:4, cat:'abstract'},
+{id:'b801', ru:'утверждение', he:'טַעֲנָה', type:'noun', level:4, cat:'abstract'},
+{id:'b802', ru:'доказательство', he:'הוֹכָחָה', type:'noun', level:4, cat:'abstract'},
+{id:'b803', ru:'опровержение', he:'הַפְרָכָה', type:'noun', level:4, cat:'abstract'},
+{id:'b804', ru:'предположительно', he:'לִכְאוֹרָה', type:'adv', level:4},
+{id:'b805', ru:'очевидно', he:'בְּבִירוּר', type:'adv', level:4},
+{id:'b806', ru:'разумеется', he:'מוּבָן מֵאֵלָיו', type:'adv', level:4},
+{id:'b807', ru:'постольку поскольку', he:'כְּפִי שֶׁ...', type:'adv', level:4},
+{id:'b808', ru:'тенденция', he:'מְגַמָּה', type:'noun', level:4, cat:'abstract'},
+{id:'b809', ru:'явление', he:'תּוֹפָעָה', type:'noun', level:4, cat:'abstract'},
+{id:'b810', ru:'процесс', he:'תַּהֲלִיךְ', type:'noun', level:4, cat:'abstract'},
+{id:'b811', ru:'развитие', he:'הִתְפַּתְּחוּת', type:'noun', level:4, cat:'abstract'},
+{id:'b812', ru:'прогресс', he:'הִתְקַדְּמוּת', type:'noun', level:4, cat:'abstract'},
+{id:'b813', ru:'регресс / откат', he:'נְסִיגָה', type:'noun', level:4, cat:'abstract'},
+{id:'b814', ru:'изменение', he:'שִׁינוּי', type:'noun', level:4, cat:'abstract'},
+{id:'b815', ru:'улучшение', he:'שִׁיפּוּר', type:'noun', level:4, cat:'abstract'},
+{id:'b816', ru:'ухудшение', he:'הַחְמָרָה', type:'noun', level:4, cat:'abstract'},
+{id:'b817', ru:'влияние', he:'הַשְׁפָּעָה', type:'noun', level:4, cat:'abstract'},
+{id:'b818', ru:'воздействие', he:'הַשְׁפָּעָה', type:'noun', level:4, cat:'abstract'},
+{id:'b819', ru:'мощь / сила', he:'עָצְמָה', type:'noun', level:4, cat:'abstract'},
+{id:'b820', ru:'эффективность', he:'יְעִילוּת', type:'noun', level:4, cat:'abstract'},
+{id:'b821', ru:'продуктивность', he:'פִּרְיוֹן', type:'noun', level:4, cat:'abstract'},
+{id:'b822', ru:'мудрость', he:'חָכְמָה', type:'noun', level:4, cat:'abstract'},
+{id:'b823', ru:'глупость', he:'טִיפְּשׁוּת', type:'noun', level:4, cat:'abstract'},
+{id:'b824', ru:'честность', he:'יוֹשֶׁר', type:'noun', level:4, cat:'abstract'},
+{id:'b825', ru:'нечестность', he:'חוֹסֶר יוֹשֶׁר', type:'noun', level:4, cat:'abstract'},
+{id:'b826', ru:'преданность', he:'נֶאֱמָנוּת', type:'noun', level:4, cat:'abstract'},
+{id:'b827', ru:'предательство', he:'בְּגִידָה', type:'noun', level:4, cat:'abstract'},
+{id:'b828', ru:'добро', he:'טוֹב', type:'noun', level:4, cat:'abstract'},
+{id:'b829', ru:'зло', he:'רֹעַ', type:'noun', level:4, cat:'abstract'},
+{id:'b830', ru:'справедливость', he:'צֶדֶק', type:'noun', level:4, cat:'abstract'},
+{id:'b831', ru:'несправедливость', he:'אִי־צֶדֶק', type:'noun', level:4, cat:'abstract'},
+{id:'b832', ru:'равенство', he:'שִׁוְיוֹן', type:'noun', level:4, cat:'abstract'},
+{id:'b833', ru:'неравенство', he:'אִי־שִׁוְיוֹן', type:'noun', level:4, cat:'abstract'},
+{id:'b834', ru:'свобода действий', he:'חוֹפֶשׁ פְּעוּלָה', type:'noun', level:4, cat:'abstract'},
+{id:'b835', ru:'обязательство', he:'מְחוּיָּבוּת', type:'noun', level:4, cat:'abstract'},
+{id:'b836', ru:'ответственность', he:'אַחֲרָיוּת', type:'noun', level:4, cat:'abstract'},
+{id:'b837', ru:'привилегия', he:'זְכוּת יֶתֶר', type:'noun', level:4, cat:'abstract'},
+{id:'b838', ru:'право (юр.)', he:'זְכוּת', type:'noun', level:4, cat:'abstract'},
+{id:'b839', ru:'обязанность', he:'חוֹבָה', type:'noun', level:4, cat:'abstract'},
+{id:'b840', ru:'предложение (идея)', he:'הַצָּעָה', type:'noun', level:4, cat:'abstract'},
+{id:'b841', ru:'требование', he:'דְּרִישָׁה', type:'noun', level:4, cat:'abstract'},
+{id:'b842', ru:'просьба', he:'בַּקָּשָׁה', type:'noun', level:4, cat:'abstract'},
+{id:'b843', ru:'жалоба', he:'תְּלוּנָה', type:'noun', level:4, cat:'abstract'},
+{id:'b844', ru:'протест', he:'מְחָאָה', type:'noun', level:4, cat:'abstract'},
+{id:'b845', ru:'демонстрация (протест)', he:'הַפְגָּנָה', type:'noun', level:4, cat:'abstract'},
+{id:'b846', ru:'забастовка', he:'שְׁבִיתָה', type:'noun', level:4, cat:'abstract'},
+{id:'b847', ru:'переговоры', he:'מַשָּׂא וּמַתָּן', type:'noun', level:4, cat:'abstract'},
+{id:'b848', ru:'компромисс', he:'פְּשָׁרָה', type:'noun', level:4, cat:'abstract'},
+{id:'b849', ru:'соглашение', he:'הֶסְכֵּם', type:'noun', level:4, cat:'abstract'},
+{id:'b850', ru:'разногласие', he:'מַחֲלוֹקֶת', type:'noun', level:4, cat:'abstract'},
+{id:'b851', ru:'конфликт', he:'סִכְסוּךְ', type:'noun', level:4, cat:'abstract'},
+{id:'b852', ru:'примирение', he:'פִּיוּס', type:'noun', level:4, cat:'abstract'},
+{id:'b853', ru:'извинение', he:'הִתְנַצְּלוּת', type:'noun', level:4, cat:'abstract'},
+{id:'b854', ru:'прощение', he:'סְלִיחָה', type:'noun', level:4, cat:'abstract'},
+{id:'b855', ru:'благодарность', he:'הוֹדָיָה', type:'noun', level:4, cat:'abstract'},
+];
+
+
+const VERBS = [
+// PA'AL
+{id:'ev01', ru:'писать', inf:'לִכְתֹּב', root:'כ-ת-ב', binyan:'פעל', level:2,
+  past:{m1:'כָּתַבְתִּי',f1:'כָּתַבְתִּי',m2:'כָּתַבְתָּ',f2:'כָּתַבְתְּ',m3:'כָּתַב',f3:'כָּתְבָה'},
+  present:{m1:'כּוֹתֵב',f1:'כּוֹתֶבֶת',m2:'כּוֹתֵב',f2:'כּוֹתֶבֶת',m3:'כּוֹתֵב',f3:'כּוֹתֶבֶת'},
+  future:{m1:'אֶכְתֹּב',f1:'אֶכְתֹּב',m2:'תִּכְתֹּב',f2:'תִּכְתְּבִי',m3:'יִכְתֹּב',f3:'תִּכְתֹּב'}},
+{id:'ev02', ru:'читать', inf:'לִקְרֹא', root:'ק-ר-א', binyan:'פעל', level:2,
+  past:{m1:'קָרָאתִי',f1:'קָרָאתִי',m2:'קָרָאתָ',f2:'קָרָאת',m3:'קָרָא',f3:'קָרְאָה'},
+  present:{m1:'קוֹרֵא',f1:'קוֹרֵאת',m2:'קוֹרֵא',f2:'קוֹרֵאת',m3:'קוֹרֵא',f3:'קוֹרֵאת'},
+  future:{m1:'אֶקְרָא',f1:'אֶקְרָא',m2:'תִּקְרָא',f2:'תִּקְרְאִי',m3:'יִקְרָא',f3:'תִּקְרָא'}},
+{id:'ev03', ru:'идти', inf:'לָלֶכֶת', root:'ה-ל-כ', binyan:'פעל', level:2,
+  past:{m1:'הָלַכְתִּי',f1:'הָלַכְתִּי',m2:'הָלַכְתָּ',f2:'הָלַכְתְּ',m3:'הָלַךְ',f3:'הָלְכָה'},
+  present:{m1:'הוֹלֵךְ',f1:'הוֹלֶכֶת',m2:'הוֹלֵךְ',f2:'הוֹלֶכֶת',m3:'הוֹלֵךְ',f3:'הוֹלֶכֶת'},
+  future:{m1:'אֵלֵךְ',f1:'אֵלֵךְ',m2:'תֵּלֵךְ',f2:'תֵּלְכִי',m3:'יֵלֵךְ',f3:'תֵּלֵךְ'}},
+{id:'ev04', ru:'есть', inf:'לֶאֱכֹל', root:'א-כ-ל', binyan:'פעל', level:2,
+  past:{m1:'אָכַלְתִּי',f1:'אָכַלְתִּי',m2:'אָכַלְתָּ',f2:'אָכַלְתְּ',m3:'אָכַל',f3:'אָכְלָה'},
+  present:{m1:'אוֹכֵל',f1:'אוֹכֶלֶת',m2:'אוֹכֵל',f2:'אוֹכֶלֶת',m3:'אוֹכֵל',f3:'אוֹכֶלֶת'},
+  future:{m1:'אֹכַל',f1:'אֹכַל',m2:'תֹּאכַל',f2:'תֹּאכְלִי',m3:'יֹאכַל',f3:'תֹּאכַל'}},
+{id:'ev05', ru:'спать', inf:'לִישֹׁן', root:'י-ש-נ', binyan:'פעל', level:2,
+  past:{m1:'יָשַׁנְתִּי',f1:'יָשַׁנְתִּי',m2:'יָשַׁנְתָּ',f2:'יָשַׁנְתְּ',m3:'יָשַׁן',f3:'יָשְׁנָה'},
+  present:{m1:'יָשֵׁן',f1:'יְשֵׁנָה',m2:'יָשֵׁן',f2:'יְשֵׁנָה',m3:'יָשֵׁן',f3:'יְשֵׁנָה'},
+  future:{m1:'אִישַׁן',f1:'אִישַׁן',m2:'תִּישַׁן',f2:'תִּישְׁנִי',m3:'יִישַׁן',f3:'תִּישַׁן'}},
+{id:'ev06', ru:'хотеть', inf:'לִרְצוֹת', root:'ר-צ-ה', binyan:'פעל', level:2,
+  past:{m1:'רָצִיתִי',f1:'רָצִיתִי',m2:'רָצִיתָ',f2:'רָצִית',m3:'רָצָה',f3:'רָצְתָה'},
+  present:{m1:'רוֹצֶה',f1:'רוֹצָה',m2:'רוֹצֶה',f2:'רוֹצָה',m3:'רוֹצֶה',f3:'רוֹצָה'},
+  future:{m1:'אֶרְצֶה',f1:'אֶרְצֶה',m2:'תִּרְצֶה',f2:'תִּרְצִי',m3:'יִרְצֶה',f3:'תִּרְצֶה'}},
+{id:'ev07', ru:'видеть', inf:'לִרְאוֹת', root:'ר-א-ה', binyan:'פעל', level:2,
+  past:{m1:'רָאִיתִי',f1:'רָאִיתִי',m2:'רָאִיתָ',f2:'רָאִית',m3:'רָאָה',f3:'רָאֲתָה'},
+  present:{m1:'רוֹאֶה',f1:'רוֹאָה',m2:'רוֹאֶה',f2:'רוֹאָה',m3:'רוֹאֶה',f3:'רוֹאָה'},
+  future:{m1:'אֶרְאֶה',f1:'אֶרְאֶה',m2:'תִּרְאֶה',f2:'תִּרְאִי',m3:'יִרְאֶה',f3:'תִּרְאֶה'}},
+{id:'ev08', ru:'слышать', inf:'לִשְׁמֹעַ', root:'ש-מ-ע', binyan:'פעל', level:2,
+  past:{m1:'שָׁמַעְתִּי',f1:'שָׁמַעְתִּי',m2:'שָׁמַעְתָּ',f2:'שָׁמַעְתְּ',m3:'שָׁמַע',f3:'שָׁמְעָה'},
+  present:{m1:'שׁוֹמֵעַ',f1:'שׁוֹמַעַת',m2:'שׁוֹמֵעַ',f2:'שׁוֹמַעַת',m3:'שׁוֹמֵעַ',f3:'שׁוֹמַעַת'},
+  future:{m1:'אֶשְׁמַע',f1:'אֶשְׁמַע',m2:'תִּשְׁמַע',f2:'תִּשְׁמְעִי',m3:'יִשְׁמַע',f3:'תִּשְׁמַע'}},
+{id:'ev09', ru:'давать', inf:'לָתֵת', root:'נ-ת-נ', binyan:'פעל', level:2,
+  past:{m1:'נָתַתִּי',f1:'נָתַתִּי',m2:'נָתַתָּ',f2:'נָתַתְּ',m3:'נָתַן',f3:'נָתְנָה'},
+  present:{m1:'נוֹתֵן',f1:'נוֹתֶנֶת',m2:'נוֹתֵן',f2:'נוֹתֶנֶת',m3:'נוֹתֵן',f3:'נוֹתֶנֶת'},
+  future:{m1:'אֶתֵּן',f1:'אֶתֵּן',m2:'תִּתֵּן',f2:'תִּתְּנִי',m3:'יִתֵּן',f3:'תִּתֵּן'}},
+{id:'ev10', ru:'брать', inf:'לָקַחַת', root:'ל-ק-ח', binyan:'פעל', level:2,
+  past:{m1:'לָקַחְתִּי',f1:'לָקַחְתִּי',m2:'לָקַחְתָּ',f2:'לָקַחְתְּ',m3:'לָקַח',f3:'לָקְחָה'},
+  present:{m1:'לוֹקֵחַ',f1:'לוֹקַחַת',m2:'לוֹקֵחַ',f2:'לוֹקַחַת',m3:'לוֹקֵחַ',f3:'לוֹקַחַת'},
+  future:{m1:'אֶקַּח',f1:'אֶקַּח',m2:'תִּקַּח',f2:'תִּקְחִי',m3:'יִקַּח',f3:'תִּקַּח'}},
+{id:'ev11', ru:'работать', inf:'לַעֲבֹד', root:'ע-ב-ד', binyan:'פעל', level:2,
+  past:{m1:'עָבַדְתִּי',f1:'עָבַדְתִּי',m2:'עָבַדְתָּ',f2:'עָבַדְתְּ',m3:'עָבַד',f3:'עָבְדָה'},
+  present:{m1:'עוֹבֵד',f1:'עוֹבֶדֶת',m2:'עוֹבֵד',f2:'עוֹבֶדֶת',m3:'עוֹבֵד',f3:'עוֹבֶדֶת'},
+  future:{m1:'אֶעֱבֹד',f1:'אֶעֱבֹד',m2:'תַּעֲבֹד',f2:'תַּעַבְדִי',m3:'יַעֲבֹד',f3:'תַּעֲבֹד'}},
+{id:'ev12', ru:'жить (проживать)', inf:'לִגּוּר', root:'ג-ו-ר', binyan:'פעל', level:2,
+  past:{m1:'גַּרְתִּי',f1:'גַּרְתִּי',m2:'גַּרְתָּ',f2:'גַּרְתְּ',m3:'גָּר',f3:'גָּרָה'},
+  present:{m1:'גָּר',f1:'גָּרָה',m2:'גָּר',f2:'גָּרָה',m3:'גָּר',f3:'גָּרָה'},
+  future:{m1:'אָגּוּר',f1:'אָגּוּר',m2:'תָּגּוּר',f2:'תָּגּוּרִי',m3:'יָגּוּר',f3:'תָּגּוּר'}},
+{id:'ev13', ru:'думать', inf:'לַחְשֹׁב', root:'ח-ש-ב', binyan:'פעל', level:2,
+  past:{m1:'חָשַׁבְתִּי',f1:'חָשַׁבְתִּי',m2:'חָשַׁבְתָּ',f2:'חָשַׁבְתְּ',m3:'חָשַׁב',f3:'חָשְׁבָה'},
+  present:{m1:'חוֹשֵׁב',f1:'חוֹשֶׁבֶת',m2:'חוֹשֵׁב',f2:'חוֹשֶׁבֶת',m3:'חוֹשֵׁב',f3:'חוֹשֶׁבֶת'},
+  future:{m1:'אֶחְשֹׁב',f1:'אֶחְשֹׁב',m2:'תַּחְשֹׁב',f2:'תַּחְשְׁבִי',m3:'יַחְשֹׁב',f3:'תַּחְשֹׁב'}},
+{id:'ev14', ru:'приходить', inf:'לָבוֹא', root:'ב-ו-א', binyan:'פעל', level:2,
+  past:{m1:'בָּאתִי',f1:'בָּאתִי',m2:'בָּאתָ',f2:'בָּאת',m3:'בָּא',f3:'בָּאָה'},
+  present:{m1:'בָּא',f1:'בָּאָה',m2:'בָּא',f2:'בָּאָה',m3:'בָּא',f3:'בָּאָה'},
+  future:{m1:'אָבוֹא',f1:'אָבוֹא',m2:'תָּבוֹא',f2:'תָּבוֹאִי',m3:'יָבוֹא',f3:'תָּבוֹא'}},
+{id:'ev15', ru:'спрашивать', inf:'לִשְׁאֹל', root:'ש-א-ל', binyan:'פעל', level:2,
+  past:{m1:'שָׁאַלְתִּי',f1:'שָׁאַלְתִּי',m2:'שָׁאַלְתָּ',f2:'שָׁאַלְתְּ',m3:'שָׁאַל',f3:'שָׁאֲלָה'},
+  present:{m1:'שׁוֹאֵל',f1:'שׁוֹאֶלֶת',m2:'שׁוֹאֵל',f2:'שׁוֹאֶלֶת',m3:'שׁוֹאֵל',f3:'שׁוֹאֶלֶת'},
+  future:{m1:'אֶשְׁאַל',f1:'אֶשְׁאַל',m2:'תִּשְׁאַל',f2:'תִּשְׁאֲלִי',m3:'יִשְׁאַל',f3:'תִּשְׁאַל'}},
+{id:'ev16', ru:'открывать', inf:'לִפְתֹּחַ', root:'פ-ת-ח', binyan:'פעל', level:2,
+  past:{m1:'פָּתַחְתִּי',f1:'פָּתַחְתִּי',m2:'פָּתַחְתָּ',f2:'פָּתַחְתְּ',m3:'פָּתַח',f3:'פָּתְחָה'},
+  present:{m1:'פּוֹתֵחַ',f1:'פּוֹתַחַת',m2:'פּוֹתֵחַ',f2:'פּוֹתַחַת',m3:'פּוֹתֵחַ',f3:'פּוֹתַחַת'},
+  future:{m1:'אֶפְתַּח',f1:'אֶפְתַּח',m2:'תִּפְתַּח',f2:'תִּפְתְּחִי',m3:'יִפְתַּח',f3:'תִּפְתַּח'}},
+{id:'ev17', ru:'закрывать', inf:'לִסְגֹּר', root:'ס-ג-ר', binyan:'פעל', level:2,
+  past:{m1:'סָגַרְתִּי',f1:'סָגַרְתִּי',m2:'סָגַרְתָּ',f2:'סָגַרְתְּ',m3:'סָגַר',f3:'סָגְרָה'},
+  present:{m1:'סוֹגֵר',f1:'סוֹגֶרֶת',m2:'סוֹגֵר',f2:'סוֹגֶרֶת',m3:'סוֹגֵר',f3:'סוֹגֶרֶת'},
+  future:{m1:'אֶסְגֹּר',f1:'אֶסְגֹּר',m2:'תִּסְגֹּר',f2:'תִּסְגְּרִי',m3:'יִסְגֹּר',f3:'תִּסְגֹּר'}},
+{id:'ev18', ru:'покупать', inf:'לִקְנוֹת', root:'ק-נ-ה', binyan:'פעל', level:2,
+  past:{m1:'קָנִיתִי',f1:'קָנִיתִי',m2:'קָנִיתָ',f2:'קָנִית',m3:'קָנָה',f3:'קָנְתָה'},
+  present:{m1:'קוֹנֶה',f1:'קוֹנָה',m2:'קוֹנֶה',f2:'קוֹנָה',m3:'קוֹנֶה',f3:'קוֹנָה'},
+  future:{m1:'אֶקְנֶה',f1:'אֶקְנֶה',m2:'תִּקְנֶה',f2:'תִּקְנִי',m3:'יִקְנֶה',f3:'תִּקְנֶה'}},
+{id:'ev19', ru:'продавать', inf:'לִמְכֹּר', root:'מ-כ-ר', binyan:'פעל', level:2,
+  past:{m1:'מָכַרְתִּי',f1:'מָכַרְתִּי',m2:'מָכַרְתָּ',f2:'מָכַרְתְּ',m3:'מָכַר',f3:'מָכְרָה'},
+  present:{m1:'מוֹכֵר',f1:'מוֹכֶרֶת',m2:'מוֹכֵר',f2:'מוֹכֶרֶת',m3:'מוֹכֵר',f3:'מוֹכֶרֶת'},
+  future:{m1:'אֶמְכֹּר',f1:'אֶמְכֹּר',m2:'תִּמְכֹּר',f2:'תִּמְכְּרִי',m3:'יִמְכֹּר',f3:'תִּמְכֹּר'}},
+{id:'ev20', ru:'путешествовать / ездить', inf:'לִנְסֹעַ', root:'נ-ס-ע', binyan:'פעל', level:2,
+  past:{m1:'נָסַעְתִּי',f1:'נָסַעְתִּי',m2:'נָסַעְתָּ',f2:'נָסַעְתְּ',m3:'נָסַע',f3:'נָסְעָה'},
+  present:{m1:'נוֹסֵעַ',f1:'נוֹסַעַת',m2:'נוֹסֵעַ',f2:'נוֹסַעַת',m3:'נוֹסֵעַ',f3:'נוֹסַעַת'},
+  future:{m1:'אֶסַּע',f1:'אֶסַּע',m2:'תִּסַּע',f2:'תִּסְעִי',m3:'יִסַּע',f3:'תִּסַּע'}},
+{id:'ev21', ru:'вставать', inf:'לָקוּם', root:'ק-ו-מ', binyan:'פעל', level:2,
+  past:{m1:'קַמְתִּי',f1:'קַמְתִּי',m2:'קַמְתָּ',f2:'קַמְתְּ',m3:'קָם',f3:'קָמָה'},
+  present:{m1:'קָם',f1:'קָמָה',m2:'קָם',f2:'קָמָה',m3:'קָם',f3:'קָמָה'},
+  future:{m1:'אָקוּם',f1:'אָקוּם',m2:'תָּקוּם',f2:'תָּקוּמִי',m3:'יָקוּם',f3:'תָּקוּם'}},
+{id:'ev22', ru:'возвращаться', inf:'לַחֲזֹר', root:'ח-ז-ר', binyan:'פעל', level:3,
+  past:{m1:'חָזַרְתִּי',f1:'חָזַרְתִּי',m2:'חָזַרְתָּ',f2:'חָזַרְתְּ',m3:'חָזַר',f3:'חָזְרָה'},
+  present:{m1:'חוֹזֵר',f1:'חוֹזֶרֶת',m2:'חוֹזֵר',f2:'חוֹזֶרֶת',m3:'חוֹזֵר',f3:'חוֹזֶרֶת'},
+  future:{m1:'אֶחֱזֹר',f1:'אֶחֱזֹר',m2:'תַּחֲזֹר',f2:'תַּחְזְרִי',m3:'יַחֲזֹר',f3:'תַּחֲזֹר'}},
+{id:'ev23', ru:'отвечать', inf:'לַעֲנוֹת', root:'ע-נ-ה', binyan:'פעל', level:3,
+  past:{m1:'עָנִיתִי',f1:'עָנִיתִי',m2:'עָנִיתָ',f2:'עָנִית',m3:'עָנָה',f3:'עָנְתָה'},
+  present:{m1:'עוֹנֶה',f1:'עוֹנָה',m2:'עוֹנֶה',f2:'עוֹנָה',m3:'עוֹנֶה',f3:'עוֹנָה'},
+  future:{m1:'אֶעֱנֶה',f1:'אֶעֱנֶה',m2:'תַּעֲנֶה',f2:'תַּעֲנִי',m3:'יַעֲנֶה',f3:'תַּעֲנֶה'}},
+{id:'ev24', ru:'находить', inf:'לִמְצֹא', root:'מ-צ-א', binyan:'פעל', level:3,
+  past:{m1:'מָצָאתִי',f1:'מָצָאתִי',m2:'מָצָאתָ',f2:'מָצָאת',m3:'מָצָא',f3:'מָצְאָה'},
+  present:{m1:'מוֹצֵא',f1:'מוֹצֵאת',m2:'מוֹצֵא',f2:'מוֹצֵאת',m3:'מוֹצֵא',f3:'מוֹצֵאת'},
+  future:{m1:'אֶמְצָא',f1:'אֶמְצָא',m2:'תִּמְצָא',f2:'תִּמְצְאִי',m3:'יִמְצָא',f3:'תִּמְצָא'}},
+{id:'ev25', ru:'забывать', inf:'לִשְׁכֹּחַ', root:'ש-כ-ח', binyan:'פעל', level:3,
+  past:{m1:'שָׁכַחְתִּי',f1:'שָׁכַחְתִּי',m2:'שָׁכַחְתָּ',f2:'שָׁכַחְתְּ',m3:'שָׁכַח',f3:'שָׁכְחָה'},
+  present:{m1:'שׁוֹכֵחַ',f1:'שׁוֹכַחַת',m2:'שׁוֹכֵחַ',f2:'שׁוֹכַחַת',m3:'שׁוֹכֵחַ',f3:'שׁוֹכַחַת'},
+  future:{m1:'אֶשְׁכַּח',f1:'אֶשְׁכַּח',m2:'תִּשְׁכַּח',f2:'תִּשְׁכְּחִי',m3:'יִשְׁכַּח',f3:'תִּשְׁכַּח'}},
+{id:'ev26', ru:'помнить', inf:'לִזְכֹּר', root:'ז-כ-ר', binyan:'פעל', level:3,
+  past:{m1:'זָכַרְתִּי',f1:'זָכַרְתִּי',m2:'זָכַרְתָּ',f2:'זָכַרְתְּ',m3:'זָכַר',f3:'זָכְרָה'},
+  present:{m1:'זוֹכֵר',f1:'זוֹכֶרֶת',m2:'זוֹכֵר',f2:'זוֹכֶרֶת',m3:'זוֹכֵר',f3:'זוֹכֶרֶת'},
+  future:{m1:'אֶזְכֹּר',f1:'אֶזְכֹּר',m2:'תִּזְכֹּר',f2:'תִּזְכְּרִי',m3:'יִזְכֹּר',f3:'תִּזְכֹּר'}},
+{id:'ev27', ru:'плакать', inf:'לִבְכּוֹת', root:'ב-כ-ה', binyan:'פעל', level:3,
+  past:{m1:'בָּכִיתִי',f1:'בָּכִיתִי',m2:'בָּכִיתָ',f2:'בָּכִית',m3:'בָּכָה',f3:'בָּכְתָה'},
+  present:{m1:'בּוֹכֶה',f1:'בּוֹכָה',m2:'בּוֹכֶה',f2:'בּוֹכָה',m3:'בּוֹכֶה',f3:'בּוֹכָה'},
+  future:{m1:'אֶבְכֶּה',f1:'אֶבְכֶּה',m2:'תִּבְכֶּה',f2:'תִּבְכִּי',m3:'יִבְכֶּה',f3:'תִּבְכֶּה'}},
+{id:'ev28', ru:'смеяться', inf:'לִצְחֹק', root:'צ-ח-ק', binyan:'פעל', level:3,
+  past:{m1:'צָחַקְתִּי',f1:'צָחַקְתִּי',m2:'צָחַקְתָּ',f2:'צָחַקְתְּ',m3:'צָחַק',f3:'צָחֲקָה'},
+  present:{m1:'צוֹחֵק',f1:'צוֹחֶקֶת',m2:'צוֹחֵק',f2:'צוֹחֶקֶת',m3:'צוֹחֵק',f3:'צוֹחֶקֶת'},
+  future:{m1:'אֶצְחַק',f1:'אֶצְחַק',m2:'תִּצְחַק',f2:'תִּצְחֲקִי',m3:'יִצְחַק',f3:'תִּצְחַק'}},
+
+// PI'EL
+{id:'ev30', ru:'говорить', inf:'לְדַבֵּר', root:'ד-ב-ר', binyan:'פיעל', level:2,
+  past:{m1:'דִּבַּרְתִּי',f1:'דִּבַּרְתִּי',m2:'דִּבַּרְתָּ',f2:'דִּבַּרְתְּ',m3:'דִּבֵּר',f3:'דִּבְּרָה'},
+  present:{m1:'מְדַבֵּר',f1:'מְדַבֶּרֶת',m2:'מְדַבֵּר',f2:'מְדַבֶּרֶת',m3:'מְדַבֵּר',f3:'מְדַבֶּרֶת'},
+  future:{m1:'אֲדַבֵּר',f1:'אֲדַבֵּר',m2:'תְּדַבֵּר',f2:'תְּדַבְּרִי',m3:'יְדַבֵּר',f3:'תְּדַבֵּר'}},
+{id:'ev31', ru:'искать', inf:'לְחַפֵּשׂ', root:'ח-פ-ש', binyan:'פיעל', level:2,
+  past:{m1:'חִיפַּשְׂתִּי',f1:'חִיפַּשְׂתִּי',m2:'חִיפַּשְׂתָּ',f2:'חִיפַּשְׂתְּ',m3:'חִיפֵּשׂ',f3:'חִיפְּשָׂה'},
+  present:{m1:'מְחַפֵּשׂ',f1:'מְחַפֶּשֶׂת',m2:'מְחַפֵּשׂ',f2:'מְחַפֶּשֶׂת',m3:'מְחַפֵּשׂ',f3:'מְחַפֶּשֶׂת'},
+  future:{m1:'אֲחַפֵּשׂ',f1:'אֲחַפֵּשׂ',m2:'תְּחַפֵּשׂ',f2:'תְּחַפְּשִׂי',m3:'יְחַפֵּשׂ',f3:'תְּחַפֵּשׂ'}},
+{id:'ev32', ru:'звонить (по тел.)', inf:'לְטַלְפֵּן', root:'ט-ל-פ-נ', binyan:'פיעל', level:2,
+  past:{m1:'טִלְפַּנְתִּי',f1:'טִלְפַּנְתִּי',m2:'טִלְפַּנְתָּ',f2:'טִלְפַּנְתְּ',m3:'טִלְפֵּן',f3:'טִלְפְּנָה'},
+  present:{m1:'מְטַלְפֵּן',f1:'מְטַלְפֶּנֶת',m2:'מְטַלְפֵּן',f2:'מְטַלְפֶּנֶת',m3:'מְטַלְפֵּן',f3:'מְטַלְפֶּנֶת'},
+  future:{m1:'אֲטַלְפֵּן',f1:'אֲטַלְפֵּן',m2:'תְּטַלְפֵּן',f2:'תְּטַלְפְּנִי',m3:'יְטַלְפֵּן',f3:'תְּטַלְפֵּן'}},
+{id:'ev33', ru:'учить (преподавать)', inf:'לְלַמֵּד', root:'ל-מ-ד', binyan:'פיעל', level:3,
+  past:{m1:'לִימַּדְתִּי',f1:'לִימַּדְתִּי',m2:'לִימַּדְתָּ',f2:'לִימַּדְתְּ',m3:'לִימֵּד',f3:'לִימְּדָה'},
+  present:{m1:'מְלַמֵּד',f1:'מְלַמֶּדֶת',m2:'מְלַמֵּד',f2:'מְלַמֶּדֶת',m3:'מְלַמֵּד',f3:'מְלַמֶּדֶת'},
+  future:{m1:'אֲלַמֵּד',f1:'אֲלַמֵּד',m2:'תְּלַמֵּד',f2:'תְּלַמְּדִי',m3:'יְלַמֵּד',f3:'תְּלַמֵּד'}},
+{id:'ev34', ru:'получать', inf:'לְקַבֵּל', root:'ק-ב-ל', binyan:'פיעל', level:3,
+  past:{m1:'קִיבַּלְתִּי',f1:'קִיבַּלְתִּי',m2:'קִיבַּלְתָּ',f2:'קִיבַּלְתְּ',m3:'קִיבֵּל',f3:'קִיבְּלָה'},
+  present:{m1:'מְקַבֵּל',f1:'מְקַבֶּלֶת',m2:'מְקַבֵּל',f2:'מְקַבֶּלֶת',m3:'מְקַבֵּל',f3:'מְקַבֶּלֶת'},
+  future:{m1:'אֲקַבֵּל',f1:'אֲקַבֵּל',m2:'תְּקַבֵּל',f2:'תְּקַבְּלִי',m3:'יְקַבֵּל',f3:'תְּקַבֵּל'}},
+{id:'ev35', ru:'рассказывать', inf:'לְסַפֵּר', root:'ס-פ-ר', binyan:'פיעל', level:3,
+  past:{m1:'סִיפַּרְתִּי',f1:'סִיפַּרְתִּי',m2:'סִיפַּרְתָּ',f2:'סִיפַּרְתְּ',m3:'סִיפֵּר',f3:'סִיפְּרָה'},
+  present:{m1:'מְסַפֵּר',f1:'מְסַפֶּרֶת',m2:'מְסַפֵּר',f2:'מְסַפֶּרֶת',m3:'מְסַפֵּר',f3:'מְסַפֶּרֶת'},
+  future:{m1:'אֲסַפֵּר',f1:'אֲסַפֵּר',m2:'תְּסַפֵּר',f2:'תְּסַפְּרִי',m3:'יְסַפֵּר',f3:'תְּסַפֵּר'}},
+{id:'ev36', ru:'играть', inf:'לְשַׂחֵק', root:'ש-ח-ק', binyan:'פיעל', level:3,
+  past:{m1:'שִׂיחַקְתִּי',f1:'שִׂיחַקְתִּי',m2:'שִׂיחַקְתָּ',f2:'שִׂיחַקְתְּ',m3:'שִׂיחֵק',f3:'שִׂיחֲקָה'},
+  present:{m1:'מְשַׂחֵק',f1:'מְשַׂחֶקֶת',m2:'מְשַׂחֵק',f2:'מְשַׂחֶקֶת',m3:'מְשַׂחֵק',f3:'מְשַׂחֶקֶת'},
+  future:{m1:'אֲשַׂחֵק',f1:'אֲשַׂחֵק',m2:'תְּשַׂחֵק',f2:'תְּשַׂחֲקִי',m3:'יְשַׂחֵק',f3:'תְּשַׂחֵק'}},
+{id:'ev37', ru:'решать', inf:'לְהַחְלִיט', root:'ח-ל-ט', binyan:'הפעיל', level:3,
+  past:{m1:'הֶחְלַטְתִּי',f1:'הֶחְלַטְתִּי',m2:'הֶחְלַטְתָּ',f2:'הֶחְלַטְתְּ',m3:'הֶחְלִיט',f3:'הֶחְלִיטָה'},
+  present:{m1:'מַחְלִיט',f1:'מַחְלִיטָה',m2:'מַחְלִיט',f2:'מַחְלִיטָה',m3:'מַחְלִיט',f3:'מַחְלִיטָה'},
+  future:{m1:'אַחְלִיט',f1:'אַחְלִיט',m2:'תַּחְלִיט',f2:'תַּחְלִיטִי',m3:'יַחְלִיט',f3:'תַּחְלִיט'}},
+
+// HIF'IL
+{id:'ev40', ru:'понимать', inf:'לְהָבִין', root:'ב-י-נ', binyan:'הפעיל', level:2,
+  past:{m1:'הֵבַנְתִּי',f1:'הֵבַנְתִּי',m2:'הֵבַנְתָּ',f2:'הֵבַנְתְּ',m3:'הֵבִין',f3:'הֵבִינָה'},
+  present:{m1:'מֵבִין',f1:'מְבִינָה',m2:'מֵבִין',f2:'מְבִינָה',m3:'מֵבִין',f3:'מְבִינָה'},
+  future:{m1:'אָבִין',f1:'אָבִין',m2:'תָּבִין',f2:'תָּבִינִי',m3:'יָבִין',f3:'תָּבִין'}},
+{id:'ev41', ru:'знать (быть знакомым)', inf:'לְהַכִּיר', root:'נ-כ-ר', binyan:'הפעיל', level:3,
+  past:{m1:'הִכַּרְתִּי',f1:'הִכַּרְתִּי',m2:'הִכַּרְתָּ',f2:'הִכַּרְתְּ',m3:'הִכִּיר',f3:'הִכִּירָה'},
+  present:{m1:'מַכִּיר',f1:'מַכִּירָה',m2:'מַכִּיר',f2:'מַכִּירָה',m3:'מַכִּיר',f3:'מַכִּירָה'},
+  future:{m1:'אַכִּיר',f1:'אַכִּיר',m2:'תַּכִּיר',f2:'תַּכִּירִי',m3:'יַכִּיר',f3:'תַּכִּיר'}},
+{id:'ev42', ru:'объяснять', inf:'לְהַסְבִּיר', root:'ס-ב-ר', binyan:'הפעיל', level:3,
+  past:{m1:'הִסְבַּרְתִּי',f1:'הִסְבַּרְתִּי',m2:'הִסְבַּרְתָּ',f2:'הִסְבַּרְתְּ',m3:'הִסְבִּיר',f3:'הִסְבִּירָה'},
+  present:{m1:'מַסְבִּיר',f1:'מַסְבִּירָה',m2:'מַסְבִּיר',f2:'מַסְבִּירָה',m3:'מַסְבִּיר',f3:'מַסְבִּירָה'},
+  future:{m1:'אַסְבִּיר',f1:'אַסְבִּיר',m2:'תַּסְבִּיר',f2:'תַּסְבִּירִי',m3:'יַסְבִּיר',f3:'תַּסְבִּיר'}},
+{id:'ev43', ru:'продолжать', inf:'לְהַמְשִׁיךְ', root:'מ-ש-כ', binyan:'הפעיל', level:3,
+  past:{m1:'הִמְשַׁכְתִּי',f1:'הִמְשַׁכְתִּי',m2:'הִמְשַׁכְתָּ',f2:'הִמְשַׁכְתְּ',m3:'הִמְשִׁיךְ',f3:'הִמְשִׁיכָה'},
+  present:{m1:'מַמְשִׁיךְ',f1:'מַמְשִׁיכָה',m2:'מַמְשִׁיךְ',f2:'מַמְשִׁיכָה',m3:'מַמְשִׁיךְ',f3:'מַמְשִׁיכָה'},
+  future:{m1:'אַמְשִׁיךְ',f1:'אַמְשִׁיךְ',m2:'תַּמְשִׁיךְ',f2:'תַּמְשִׁיכִי',m3:'יַמְשִׁיךְ',f3:'תַּמְשִׁיךְ'}},
+{id:'ev44', ru:'начинать', inf:'לְהַתְחִיל', root:'ת-ח-ל', binyan:'הפעיל', level:3,
+  past:{m1:'הִתְחַלְתִּי',f1:'הִתְחַלְתִּי',m2:'הִתְחַלְתָּ',f2:'הִתְחַלְתְּ',m3:'הִתְחִיל',f3:'הִתְחִילָה'},
+  present:{m1:'מַתְחִיל',f1:'מַתְחִילָה',m2:'מַתְחִיל',f2:'מַתְחִילָה',m3:'מַתְחִיל',f3:'מַתְחִילָה'},
+  future:{m1:'אַתְחִיל',f1:'אַתְחִיל',m2:'תַּתְחִיל',f2:'תַּתְחִילִי',m3:'יַתְחִיל',f3:'תַּתְחִיל'}},
+{id:'ev45', ru:'разрешать / позволять', inf:'לְהַרְשׁוֹת', root:'ר-ש-ה', binyan:'הפעיל', level:3,
+  past:{m1:'הִרְשֵׁיתִי',f1:'הִרְשֵׁיתִי',m2:'הִרְשֵׁיתָ',f2:'הִרְשֵׁית',m3:'הִרְשָׁה',f3:'הִרְשְׁתָה'},
+  present:{m1:'מַרְשֶׁה',f1:'מַרְשָׁה',m2:'מַרְשֶׁה',f2:'מַרְשָׁה',m3:'מַרְשֶׁה',f3:'מַרְשָׁה'},
+  future:{m1:'אַרְשֶׁה',f1:'אַרְשֶׁה',m2:'תַּרְשֶׁה',f2:'תַּרְשִׁי',m3:'יַרְשֶׁה',f3:'תַּרְשֶׁה'}},
+{id:'ev46', ru:'предлагать', inf:'לְהַצִּיעַ', root:'י-צ-ע', binyan:'הפעיל', level:3,
+  past:{m1:'הִצַּעְתִּי',f1:'הִצַּעְתִּי',m2:'הִצַּעְתָּ',f2:'הִצַּעַתְּ',m3:'הִצִּיעַ',f3:'הִצִּיעָה'},
+  present:{m1:'מַצִּיעַ',f1:'מַצִּיעָה',m2:'מַצִּיעַ',f2:'מַצִּיעָה',m3:'מַצִּיעַ',f3:'מַצִּיעָה'},
+  future:{m1:'אַצִּיעַ',f1:'אַצִּיעַ',m2:'תַּצִּיעַ',f2:'תַּצִּיעִי',m3:'יַצִּיעַ',f3:'תַּצִּיעַ'}},
+{id:'ev47', ru:'обещать', inf:'לְהַבְטִיחַ', root:'ב-ט-ח', binyan:'הפעיל', level:3,
+  past:{m1:'הִבְטַחְתִּי',f1:'הִבְטַחְתִּי',m2:'הִבְטַחְתָּ',f2:'הִבְטַחְתְּ',m3:'הִבְטִיחַ',f3:'הִבְטִיחָה'},
+  present:{m1:'מַבְטִיחַ',f1:'מַבְטִיחָה',m2:'מַבְטִיחַ',f2:'מַבְטִיחָה',m3:'מַבְטִיחַ',f3:'מַבְטִיחָה'},
+  future:{m1:'אַבְטִיחַ',f1:'אַבְטִיחַ',m2:'תַּבְטִיחַ',f2:'תַּבְטִיחִי',m3:'יַבְטִיחַ',f3:'תַּבְטִיחַ'}},
+{id:'ev48', ru:'приглашать', inf:'לְהַזְמִין', root:'ז-מ-נ', binyan:'הפעיל', level:3,
+  past:{m1:'הִזְמַנְתִּי',f1:'הִזְמַנְתִּי',m2:'הִזְמַנְתָּ',f2:'הִזְמַנְתְּ',m3:'הִזְמִין',f3:'הִזְמִינָה'},
+  present:{m1:'מַזְמִין',f1:'מַזְמִינָה',m2:'מַזְמִין',f2:'מַזְמִינָה',m3:'מַזְמִין',f3:'מַזְמִינָה'},
+  future:{m1:'אַזְמִין',f1:'אַזְמִין',m2:'תַּזְמִין',f2:'תַּזְמִינִי',m3:'יַזְמִין',f3:'תַּזְמִין'}},
+{id:'ev49', ru:'возвращать (вещь)', inf:'לְהַחֲזִיר', root:'ח-ז-ר', binyan:'הפעיל', level:3,
+  past:{m1:'הֶחֱזַרְתִּי',f1:'הֶחֱזַרְתִּי',m2:'הֶחֱזַרְתָּ',f2:'הֶחֱזַרְתְּ',m3:'הֶחֱזִיר',f3:'הֶחֱזִירָה'},
+  present:{m1:'מַחֲזִיר',f1:'מַחֲזִירָה',m2:'מַחֲזִיר',f2:'מַחֲזִירָה',m3:'מַחֲזִיר',f3:'מַחֲזִירָה'},
+  future:{m1:'אַחֲזִיר',f1:'אַחֲזִיר',m2:'תַּחֲזִיר',f2:'תַּחֲזִירִי',m3:'יַחֲזִיר',f3:'תַּחֲזִיר'}},
+
+// NIF'AL
+{id:'ev50', ru:'входить', inf:'לְהִיכָּנֵס', root:'כ-נ-ס', binyan:'נפעל', level:3,
+  past:{m1:'נִכְנַסְתִּי',f1:'נִכְנַסְתִּי',m2:'נִכְנַסְתָּ',f2:'נִכְנַסְתְּ',m3:'נִכְנַס',f3:'נִכְנְסָה'},
+  present:{m1:'נִכְנָס',f1:'נִכְנֶסֶת',m2:'נִכְנָס',f2:'נִכְנֶסֶת',m3:'נִכְנָס',f3:'נִכְנֶסֶת'},
+  future:{m1:'אֶכָּנֵס',f1:'אֶכָּנֵס',m2:'תִּיכָּנֵס',f2:'תִּיכָּנְסִי',m3:'יִיכָּנֵס',f3:'תִּיכָּנֵס'}},
+{id:'ev51', ru:'оставаться', inf:'לְהִישָּׁאֵר', root:'ש-א-ר', binyan:'נפעל', level:3,
+  past:{m1:'נִשְׁאַרְתִּי',f1:'נִשְׁאַרְתִּי',m2:'נִשְׁאַרְתָּ',f2:'נִשְׁאַרְתְּ',m3:'נִשְׁאַר',f3:'נִשְׁאֲרָה'},
+  present:{m1:'נִשְׁאָר',f1:'נִשְׁאֶרֶת',m2:'נִשְׁאָר',f2:'נִשְׁאֶרֶת',m3:'נִשְׁאָר',f3:'נִשְׁאֶרֶת'},
+  future:{m1:'אֶשָּׁאֵר',f1:'אֶשָּׁאֵר',m2:'תִּישָּׁאֵר',f2:'תִּישָּׁאֲרִי',m3:'יִישָּׁאֵר',f3:'תִּישָּׁאֵר'}},
+{id:'ev52', ru:'встречаться', inf:'לְהִיפָּגֵשׁ', root:'פ-ג-ש', binyan:'נפעל', level:3,
+  past:{m1:'נִפְגַּשְׁתִּי',f1:'נִפְגַּשְׁתִּי',m2:'נִפְגַּשְׁתָּ',f2:'נִפְגַּשְׁתְּ',m3:'נִפְגַּשׁ',f3:'נִפְגְּשָׁה'},
+  present:{m1:'נִפְגָּשׁ',f1:'נִפְגֶּשֶׁת',m2:'נִפְגָּשׁ',f2:'נִפְגֶּשֶׁת',m3:'נִפְגָּשׁ',f3:'נִפְגֶּשֶׁת'},
+  future:{m1:'אֶפָּגֵשׁ',f1:'אֶפָּגֵשׁ',m2:'תִּיפָּגֵשׁ',f2:'תִּיפָּגְשִׁי',m3:'יִיפָּגֵשׁ',f3:'תִּיפָּגֵשׁ'}},
+
+// HITPA'EL
+{id:'ev60', ru:'одеваться', inf:'לְהִתְלַבֵּשׁ', root:'ל-ב-ש', binyan:'התפעל', level:3,
+  past:{m1:'הִתְלַבַּשְׁתִּי',f1:'הִתְלַבַּשְׁתִּי',m2:'הִתְלַבַּשְׁתָּ',f2:'הִתְלַבַּשְׁתְּ',m3:'הִתְלַבֵּשׁ',f3:'הִתְלַבְּשָׁה'},
+  present:{m1:'מִתְלַבֵּשׁ',f1:'מִתְלַבֶּשֶׁת',m2:'מִתְלַבֵּשׁ',f2:'מִתְלַבֶּשֶׁת',m3:'מִתְלַבֵּשׁ',f3:'מִתְלַבֶּשֶׁת'},
+  future:{m1:'אֶתְלַבֵּשׁ',f1:'אֶתְלַבֵּשׁ',m2:'תִּתְלַבֵּשׁ',f2:'תִּתְלַבְּשִׁי',m3:'יִתְלַבֵּשׁ',f3:'תִּתְלַבֵּשׁ'}},
+{id:'ev61', ru:'мыться (принимать душ)', inf:'לְהִתְקַלֵּחַ', root:'ק-ל-ח', binyan:'התפעל', level:3,
+  past:{m1:'הִתְקַלַּחְתִּי',f1:'הִתְקַלַּחְתִּי',m2:'הִתְקַלַּחְתָּ',f2:'הִתְקַלַּחְתְּ',m3:'הִתְקַלֵּחַ',f3:'הִתְקַלְּחָה'},
+  present:{m1:'מִתְקַלֵּחַ',f1:'מִתְקַלַּחַת',m2:'מִתְקַלֵּחַ',f2:'מִתְקַלַּחַת',m3:'מִתְקַלֵּחַ',f3:'מִתְקַלַּחַת'},
+  future:{m1:'אֶתְקַלֵּחַ',f1:'אֶתְקַלֵּחַ',m2:'תִּתְקַלֵּחַ',f2:'תִּתְקַלְּחִי',m3:'יִתְקַלֵּחַ',f3:'תִּתְקַלֵּחַ'}},
+{id:'ev62', ru:'волноваться', inf:'לְהִתְרַגֵּשׁ', root:'ר-ג-ש', binyan:'התפעל', level:3,
+  past:{m1:'הִתְרַגַּשְׁתִּי',f1:'הִתְרַגַּשְׁתִּי',m2:'הִתְרַגַּשְׁתָּ',f2:'הִתְרַגַּשְׁתְּ',m3:'הִתְרַגֵּשׁ',f3:'הִתְרַגְּשָׁה'},
+  present:{m1:'מִתְרַגֵּשׁ',f1:'מִתְרַגֶּשֶׁת',m2:'מִתְרַגֵּשׁ',f2:'מִתְרַגֶּשֶׁת',m3:'מִתְרַגֵּשׁ',f3:'מִתְרַגֶּשֶׁת'},
+  future:{m1:'אֶתְרַגֵּשׁ',f1:'אֶתְרַגֵּשׁ',m2:'תִּתְרַגֵּשׁ',f2:'תִּתְרַגְּשִׁי',m3:'יִתְרַגֵּשׁ',f3:'תִּתְרַגֵּשׁ'}},
+{id:'ev63', ru:'извиняться', inf:'לְהִתְנַצֵּל', root:'נ-צ-ל', binyan:'התפעל', level:3,
+  past:{m1:'הִתְנַצַּלְתִּי',f1:'הִתְנַצַּלְתִּי',m2:'הִתְנַצַּלְתָּ',f2:'הִתְנַצַּלְתְּ',m3:'הִתְנַצֵּל',f3:'הִתְנַצְּלָה'},
+  present:{m1:'מִתְנַצֵּל',f1:'מִתְנַצֶּלֶת',m2:'מִתְנַצֵּל',f2:'מִתְנַצֶּלֶת',m3:'מִתְנַצֵּל',f3:'מִתְנַצֶּלֶת'},
+  future:{m1:'אֶתְנַצֵּל',f1:'אֶתְנַצֵּל',m2:'תִּתְנַצֵּל',f2:'תִּתְנַצְּלִי',m3:'יִתְנַצֵּל',f3:'תִּתְנַצֵּל'}},
+{id:'ev64', ru:'жениться (м.)', inf:'לְהִתְחַתֵּן', root:'ח-ת-נ', binyan:'התפעל', level:3,
+  past:{m1:'הִתְחַתַּנְתִּי',f1:'הִתְחַתַּנְתִּי',m2:'הִתְחַתַּנְתָּ',f2:'הִתְחַתַּנְתְּ',m3:'הִתְחַתֵּן',f3:'הִתְחַתְּנָה'},
+  present:{m1:'מִתְחַתֵּן',f1:'מִתְחַתֶּנֶת',m2:'מִתְחַתֵּן',f2:'מִתְחַתֶּנֶת',m3:'מִתְחַתֵּן',f3:'מִתְחַתֶּנֶת'},
+  future:{m1:'אֶתְחַתֵּן',f1:'אֶתְחַתֵּן',m2:'תִּתְחַתֵּן',f2:'תִּתְחַתְּנִי',m3:'יִתְחַתֵּן',f3:'תִּתְחַתֵּן'}},
+];
+
+
+const ROOTS = [
+  {id:'r1', root:'כ-ת-ב', meaning:'писать, письмо', words:[
+    {he:'כָּתַב', ru:'писал'}, {he:'כְּתִיבָה', ru:'письмо (действие)'}, {he:'כָּתוּב', ru:'написанный'},
+    {he:'מִכְתָּב', ru:'письмо (конверт)'}, {he:'כַּתָּב', ru:'журналист'}, {he:'כְּתוֹבֶת', ru:'адрес'}
+  ]},
+  {id:'r2', root:'ד-ב-ר', meaning:'говорить, слово', words:[
+    {he:'דִּבֵּר', ru:'говорил'}, {he:'דִּבּוּר', ru:'речь'}, {he:'דָּבָר', ru:'вещь, слово'},
+    {he:'מִדְבָּר', ru:'пустыня'}, {he:'דוֹבֵר', ru:'говорящий, пресс-секретарь'}
+  ]},
+  {id:'r3', root:'י-ד-ע', meaning:'знать, знание', words:[
+    {he:'יָדַע', ru:'знал'}, {he:'יְדִיעָה', ru:'новость, знание'}, {he:'יָדוּעַ', ru:'известный'},
+    {he:'מוֹדָעָה', ru:'объявление'}, {he:'מַדָּע', ru:'наука'}
+  ]},
+  {id:'r4', root:'א-ה-ב', meaning:'любовь', words:[
+    {he:'אָהַב', ru:'любил'}, {he:'אַהֲבָה', ru:'любовь'}, {he:'אָהוּב', ru:'любимый'},
+    {he:'חֲבִיב', ru:'приятный, дорогой'}
+  ]},
+  {id:'r5', root:'ל-מ-ד', meaning:'учиться, учить', words:[
+    {he:'לָמַד', ru:'учился'}, {he:'לִמֵּד', ru:'преподавал'}, {he:'לִמּוּד', ru:'учёба'},
+    {he:'תַּלְמִיד', ru:'ученик'}, {he:'מוֹרֶה', ru:'учитель'}
+  ]},
+  {id:'r6', root:'ב-י-ת', meaning:'дом', words:[
+    {he:'בַּיִת', ru:'дом'}, {he:'בֵּית סֵפֶר', ru:'школа'}, {he:'בֵּית חוֹלִים', ru:'больница'},
+    {he:'בַּיְתִי', ru:'домашний'}, {he:'בֵּית כְּנֶסֶת', ru:'синагога'}
+  ]},
+  {id:'r7', root:'ש-מ-ע', meaning:'слышать, слушать', words:[
+    {he:'שָׁמַע', ru:'слышал'}, {he:'שֵׁמַע', ru:'слух, молва'}, {he:'שְׁמִיעָה', ru:'слух (способность)'},
+    {he:'מִשְׁמָע', ru:'смысл, значение'}, {he:'הִשְׁמִיעַ', ru:'воспроизвёл звук'}
+  ]},
+  {id:'r8', root:'ר-א-ה', meaning:'видеть', words:[
+    {he:'רָאָה', ru:'видел'}, {he:'רְאִיָּה', ru:'зрение, видение'}, {he:'מַרְאֶה', ru:'вид, зеркало'},
+    {he:'רְאִיָּה', ru:'доказательство'}, {he:'צְפִיָּה', ru:'просмотр'}
+  ]},
+  {id:'r9', root:'ע-ב-ד', meaning:'работать, служить', words:[
+    {he:'עָבַד', ru:'работал'}, {he:'עֲבוֹדָה', ru:'работа'}, {he:'עוֹבֵד', ru:'работник'},
+    {he:'עֶבֶד', ru:'раб (ист.)'}, {he:'עֲבוֹדָה זָרָה', ru:'идолопоклонство'}
+  ]},
+  {id:'r10', root:'ח-ש-ב', meaning:'думать, считать', words:[
+    {he:'חָשַׁב', ru:'думал, считал'}, {he:'מַחְשָׁבָה', ru:'мысль'}, {he:'חֶשְׁבּוֹן', ru:'счёт, аккаунт'},
+    {he:'חָשׁוּב', ru:'важный'}, {he:'מַחְשֵׁב', ru:'компьютер'}
+  ]},
+  {id:'r11', root:'נ-ת-נ', meaning:'давать', words:[
+    {he:'נָתַן', ru:'дал'}, {he:'מַתָּנָה', ru:'подарок'}, {he:'נְתִינָה', ru:'выдача'},
+    {he:'הִתְנַדֵּב', ru:'добровольно дал'}, {he:'מוֹשָׁב', ru:'место'}
+  ]},
+  {id:'r12', root:'ה-ל-כ', meaning:'ходить, идти', words:[
+    {he:'הָלַךְ', ru:'пошёл'}, {he:'הֲלִיכָה', ru:'ходьба'}, {he:'מַהֲלָךְ', ru:'процесс, ход'},
+    {he:'הֲלָכָה', ru:'еврейский закон'}
+  ]},
+];
+
+const PHRASES = [
+  // Greetings
+  {he:'שָׁלוֹם!', ru:'Привет! / Мир!', cat:'greet'},
+  {he:'מַה שְׁלוֹמְךָ?', ru:'Как ты? (к мужчине)', cat:'greet'},
+  {he:'מַה שְׁלוֹמֵךְ?', ru:'Как ты? (к женщине)', cat:'greet'},
+  {he:'בְּסֵדֶר, תּוֹדָה!', ru:'Нормально, спасибо!', cat:'greet'},
+  {he:'מַה נִּשְׁמָע?', ru:'Что слышно? (как дела?)', cat:'greet'},
+  {he:'הַכֹּל טוֹב.', ru:'Всё хорошо.', cat:'greet'},
+  {he:'לְהִתְרָאוֹת!', ru:'До свидания!', cat:'greet'},
+  {he:'שָׁלוֹם, אֲנִי שְׁמִי...', ru:'Привет, меня зовут...', cat:'greet'},
+
+  // Shop
+  {he:'כַּמָּה זֶה עוֹלֶה?', ru:'Сколько это стоит?', cat:'shop'},
+  {he:'יֵשׁ לְךָ...?', ru:'У тебя есть...?', cat:'shop'},
+  {he:'אֲנִי רוֹצֶה לִקְנוֹת...', ru:'Я хочу купить...', cat:'shop'},
+  {he:'זֶה יָקָר מִדַּי.', ru:'Это слишком дорого.', cat:'shop'},
+  {he:'אֶפְשָׁר לְקַבֵּל קַבָּלָה?', ru:'Можно получить чек?', cat:'shop'},
+  {he:'אֲנִי מְחַפֵּשׂ...', ru:'Я ищу...', cat:'shop'},
+
+  // Questions
+  {he:'מָה זֶה?', ru:'Что это?', cat:'ask'},
+  {he:'מִי זֶה?', ru:'Кто это?', cat:'ask'},
+  {he:'אֵיפֹה...?', ru:'Где...?', cat:'ask'},
+  {he:'מָתַי...?', ru:'Когда...?', cat:'ask'},
+  {he:'לָמָּה...?', ru:'Почему...?', cat:'ask'},
+  {he:'אֵיךְ אוֹמְרִים... בְּעִבְרִית?', ru:'Как говорят... по-ивритски?', cat:'ask'},
+  {he:'אֲנִי לֹא מֵבִין.', ru:'Я не понимаю.', cat:'ask'},
+  {he:'תְּדַבֵּר לְאַט, בְּבַקָּשָׁה.', ru:'Говори медленнее, пожалуйста.', cat:'ask'},
+
+  // Feelings
+  {he:'אֲנִי עָיֵף.', ru:'Я устал (м).', cat:'feel'},
+  {he:'אֲנִי שָׂמֵחַ.', ru:'Я счастлив (м).', cat:'feel'},
+  {he:'אֲנִי עָצוּב.', ru:'Я грустный (м).', cat:'feel'},
+  {he:'אֲנִי רָעֵב.', ru:'Я голодный (м).', cat:'feel'},
+  {he:'לֹא מַרְגִּישׁ טוֹב.', ru:'Не чувствую себя хорошо.', cat:'feel'},
+  {he:'אֲנִי אוֹהֵב אוֹתְךָ.', ru:'Я тебя люблю (к мужчине).', cat:'feel'},
+
+  // Time
+  {he:'כַּמָּה הַשָּׁעָה?', ru:'Который час?', cat:'time'},
+  {he:'הַיּוֹם...', ru:'Сегодня...', cat:'time'},
+  {he:'אֶתְמוֹל', ru:'Вчера', cat:'time'},
+  {he:'מָחָר', ru:'Завтра', cat:'time'},
+  {he:'עַכְשָׁיו', ru:'Сейчас', cat:'time'},
+  {he:'אַחַר כָּךְ', ru:'После / Потом', cat:'time'},
+
+  // Directions
+  {he:'אֵיפֹה הַתַּחֲנָה?', ru:'Где остановка?', cat:'dir'},
+  {he:'יָשָׁר', ru:'Прямо', cat:'dir'},
+  {he:'שְׂמֹאל / יָמִין', ru:'Налево / Направо', cat:'dir'},
+  {he:'קָרוֹב / רָחוֹק', ru:'Близко / Далеко', cat:'dir'},
+  {he:'תֵּן לִי לַעֲלוֹת...', ru:'Позвольте выйти (в автобусе)...', cat:'dir'},
+];
+
+// ══════════════════════════════════════════════════════════
+// STATE & SM-2
+// ══════════════════════════════════════════════════════════
+
+let state = {};
+
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem('heb_state_v3') || '{}');
+    state = {
+      cards: s.cards || {},
+      xp: s.xp || 0,
+      xpToday: s.xpToday || 0,
+      streak: s.streak || 0,
+      lastDate: s.lastDate || '',
+      totalRight: s.totalRight || 0,
+      totalWrong: s.totalWrong || 0,
+      known: s.known || {},      // ids of words user marked as already known
+      custom: s.custom || [],    // imported custom words
+      activeLevels: s.activeLevels || [2, 3, 4],  // which levels to show by default
+    };
+    checkDayReset();
+  } catch(e) { state = {cards:{}, xp:0, xpToday:0, streak:0, lastDate:'', totalRight:0, totalWrong:0, known:{}, custom:[], activeLevels:[2,3,4]}; }
+}
+
+function saveState() {
+  localStorage.setItem('heb_state_v3', JSON.stringify(state));
+}
+
+function todayStr() {
+  return new Date().toISOString().slice(0,10);
+}
+
+function checkDayReset() {
+  const today = todayStr();
+  if (state.lastDate && state.lastDate !== today) {
+    const yesterday = new Date(Date.now()-86400000).toISOString().slice(0,10);
+    if (state.lastDate === yesterday) { state.streak++; }
+    else if (state.lastDate < yesterday) { state.streak = 0; }
+    state.xpToday = 0;
+  }
+  if (!state.lastDate || state.lastDate !== today) { state.lastDate = today; }
+  saveState();
+}
+
+// SM-2
+function getCard(id) {
+  if (!state.cards[id]) {
+    state.cards[id] = { interval:1, ef:2.5, due: todayStr(), reps:0 };
+  }
+  return state.cards[id];
+}
+
+function sm2Update(id, q) {
+  const c = getCard(id);
+  if (q < 3) {
+    c.interval = 1; c.reps = 0;
+  } else {
+    if (c.reps === 0) c.interval = 1;
+    else if (c.reps === 1) c.interval = 6;
+    else c.interval = Math.round(c.interval * c.ef);
+    c.reps++;
+    c.ef = Math.max(1.3, c.ef + 0.1 - (5-q)*(0.08+(5-q)*0.02));
+  }
+  const due = new Date();
+  due.setDate(due.getDate() + c.interval);
+  c.due = due.toISOString().slice(0,10);
+  state.cards[id] = c;
+  saveState();
+}
+
+function isDue(id) {
+  return getCard(id).due <= todayStr();
+}
+
+function addXP(pts) {
+  state.xp += pts; state.xpToday += pts; saveState();
+  showToast(`+${pts} XP ⚡`);
+}
+
+// ══════════════════════════════════════════════════════════
+// TABS
+// ══════════════════════════════════════════════════════════
+
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    if (btn.dataset.tab === 'progress') updateProgress();
+    if (btn.dataset.tab === 'roots') renderRoots();
+    if (btn.dataset.tab === 'practice') renderPhrases();
+    if (btn.dataset.tab === 'settings') updateSettingsInfo();
+  });
+});
+
+// ══════════════════════════════════════════════════════════
+// WORDS — FILTER & MODE
+// ══════════════════════════════════════════════════════════
+
+let wordFilter = 'all';
+let wordMode = 'flash';
+let filteredWords = [];
+
+function getAllWords() {
+  // Combine built-in WORDS + user's custom words
+  return [...WORDS, ...(state.custom || [])];
+}
+
+function getFilteredWords() {
+  let pool = getAllWords();
+
+  // Filter by type
+  if (wordFilter !== 'all') {
+    pool = pool.filter(w => w.type === wordFilter);
+  }
+
+  // Filter by level (active levels from state)
+  pool = pool.filter(w => {
+    const lvl = w.level || 2;  // default level if not set
+    if (w.custom) return state.activeLevels.includes('custom') || true; // always show custom if any level active
+    return state.activeLevels.includes(lvl);
+  });
+
+  // Hide "already known" words
+  pool = pool.filter(w => !state.known[w.id]);
+
+  return pool;
+}
+
+document.querySelectorAll('#words-filter-chips .chip').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('#words-filter-chips .chip').forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    wordFilter = c.dataset.filter;
+    refreshWords();
+  });
+});
+
+// Level filter chips (multi-select)
+document.querySelectorAll('#words-level-chips .chip').forEach(c => {
+  c.addEventListener('click', () => {
+    const level = c.dataset.level;
+    if (level === 'custom') {
+      // Toggle custom
+      const idx = state.activeLevels.indexOf('custom');
+      if (idx >= 0) { state.activeLevels.splice(idx, 1); c.classList.remove('active'); }
+      else { state.activeLevels.push('custom'); c.classList.add('active'); }
+    } else {
+      const lvl = parseInt(level, 10);
+      const idx = state.activeLevels.indexOf(lvl);
+      if (idx >= 0) {
+        state.activeLevels.splice(idx, 1);
+        c.classList.remove('active');
+      } else {
+        state.activeLevels.push(lvl);
+        c.classList.add('active');
+      }
+    }
+    saveState();
+    refreshWords();
+  });
+});
+
+function refreshWords() {
+  filteredWords = getFilteredWords();
+  updateWordsSub();
+  if (wordMode === 'flash') initFlash();
+  if (wordMode === 'quiz') initQuiz();
+  if (wordMode === 'match') startMatch();
+}
+
+document.querySelectorAll('.mode-btn[data-mode]').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.mode-btn[data-mode]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    wordMode = b.dataset.mode;
+    document.getElementById('mode-flash').classList.toggle('hidden', wordMode !== 'flash');
+    document.getElementById('mode-quiz').classList.toggle('hidden', wordMode !== 'quiz');
+    document.getElementById('mode-match').classList.toggle('hidden', wordMode !== 'match');
+    if (wordMode === 'flash') initFlash();
+    if (wordMode === 'quiz') initQuiz();
+    if (wordMode === 'match') startMatch();
+  });
+});
+
+function updateWordsSub() {
+  const total = filteredWords.length;
+  const due = filteredWords.filter(w => isDue(w.id)).length;
+  const knownCount = Object.keys(state.known).length;
+  let extra = knownCount > 0 ? ` · ${knownCount} скрыто` : '';
+  document.getElementById('words-count-sub').textContent = `${total} слов · ${due} к повторению${extra}`;
+}
+
+// ══════════════════════════════════════════════════════════
+// "MARK AS KNOWN"
+// ══════════════════════════════════════════════════════════
+
+function markAsKnown() {
+  if (!flashCurrent) return;
+  state.known[flashCurrent.id] = true;
+  saveState();
+  showToast('✓ Скрыто из карточек');
+  // Refresh queue
+  filteredWords = getFilteredWords();
+  flashQueue = flashQueue.filter(w => !state.known[w.id]);
+  if (flashIndex >= flashQueue.length) flashIndex = 0;
+  showFlashCard();
+  updateWordsSub();
+}
+
+function clearKnownStatus() {
+  state.known = {};
+  saveState();
+  refreshWords();
+  showToast('Сброшено');
+  updateSettingsInfo();
+}
+
+// ══════════════════════════════════════════════════════════
+// FLASHCARD (SM-2)
+// ══════════════════════════════════════════════════════════
+
+let flashQueue = [];
+let flashIndex = 0;
+let flashRevealed = false;
+let flashCurrent = null;
+
+function initFlash() {
+  filteredWords = getFilteredWords();
+  // Sort: due first, then by due date
+  flashQueue = [...filteredWords].sort((a,b) => {
+    const da = getCard(a.id).due, db = getCard(b.id).due;
+    return da.localeCompare(db);
+  });
+  flashIndex = 0;
+  flashRevealed = false;
+  showFlashCard();
+}
+
+function showFlashCard() {
+  if (flashQueue.length === 0) { showEmpty(); return; }
+  flashCurrent = flashQueue[flashIndex % flashQueue.length];
+  flashRevealed = false;
+
+  document.getElementById('flash-ru').textContent = flashCurrent.ru;
+  document.getElementById('flash-he').textContent = flashCurrent.he;
+  document.getElementById('flash-he').classList.add('hidden');
+
+  const extra = document.getElementById('flash-extra');
+  if (flashCurrent.cat) {
+    extra.textContent = flashCurrent.cat === 'family' ? '👨‍👩‍👧 Семья' :
+      flashCurrent.cat === 'body' ? '🫀 Тело' :
+      flashCurrent.cat === 'place' ? '📍 Место' :
+      flashCurrent.cat === 'time' ? '⏰ Время' :
+      flashCurrent.cat === 'food' ? '🍎 Еда' :
+      flashCurrent.cat === 'obj' ? '📦 Предмет' : flashCurrent.cat;
+    extra.classList.remove('hidden');
+  } else { extra.classList.add('hidden'); }
+
+  document.getElementById('sm2-btns').classList.add('hidden');
+  document.getElementById('flash-result-banner').classList.add('hidden');
+
+  const c = getCard(flashCurrent.id);
+  const good = sm2Days(flashCurrent.id, 5);
+  const hard = sm2Days(flashCurrent.id, 3);
+  document.getElementById('sm2-good-days').textContent = `через ${good}д`;
+  document.getElementById('sm2-hard-days').textContent = `через ${hard}д`;
+
+  const total = flashQueue.length;
+  const pct = Math.round((flashIndex / total) * 100);
+  document.getElementById('flash-progress').style.width = Math.min(100,pct) + '%';
+  document.getElementById('flash-counter').textContent = `${flashIndex + 1} / ${total}`;
+}
+
+function sm2Days(id, q) {
+  const c = getCard(id);
+  if (q < 3) return 1;
+  if (c.reps === 0) return 1;
+  if (c.reps === 1) return 6;
+  return Math.round(c.interval * c.ef);
+}
+
+function flashReveal() {
+  if (flashRevealed) return;
+  flashRevealed = true;
+  document.getElementById('flash-he').classList.remove('hidden');
+  document.getElementById('sm2-btns').classList.remove('hidden');
+  document.getElementById('flashcard').querySelector('.flashcard-hint').style.display = 'none';
+}
+
+function sm2Answer(q) {
+  if (!flashCurrent) return;
+  sm2Update(flashCurrent.id, q);
+  if (q >= 4) { addXP(10); state.totalRight++; }
+  else { state.totalWrong++; }
+  saveState();
+  flashIndex++;
+  if (flashIndex >= flashQueue.length) {
+    flashIndex = 0;
+    // Rebuild queue
+    flashQueue = [...filteredWords].sort((a,b) => getCard(a.id).due.localeCompare(getCard(b.id).due));
+  }
+  showFlashCard();
+  updateStreakBadge();
+}
+
+function showEmpty() {
+  document.getElementById('flash-ru').textContent = '🎉 Всё выучено!';
+  document.getElementById('flash-he').classList.add('hidden');
+  document.getElementById('sm2-btns').classList.add('hidden');
+}
+
+// ══════════════════════════════════════════════════════════
+// QUIZ
+// ══════════════════════════════════════════════════════════
+
+let quizQueue = [];
+let quizIndex = 0;
+let quizAnswered = false;
+let quizCorrect = 0;
+
+function initQuiz() {
+  filteredWords = getFilteredWords();
+  quizQueue = shuffle([...filteredWords]);
+  quizIndex = 0; quizAnswered = false; quizCorrect = 0;
+  nextQuizQuestion();
+}
+
+function nextQuizQuestion() {
+  if (quizIndex >= quizQueue.length) { quizIndex = 0; quizQueue = shuffle([...filteredWords]); }
+  const w = quizQueue[quizIndex];
+  quizAnswered = false;
+  document.getElementById('quiz-word').textContent = w.ru;
+  document.getElementById('quiz-next-btn').classList.add('hidden');
+  document.getElementById('quiz-result-banner').classList.add('hidden');
+
+  // 4 options
+  const opts = [w];
+  const pool = filteredWords.filter(x => x.id !== w.id);
+  shuffle(pool).slice(0,3).forEach(o => opts.push(o));
+  const shuffled = shuffle(opts);
+
+  const container = document.getElementById('quiz-options');
+  container.innerHTML = '';
+  shuffled.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = opt.he;
+    btn.onclick = () => checkQuizAnswer(opt.id === w.id, btn, w);
+    container.appendChild(btn);
+  });
+
+  const pct = Math.round((quizIndex / quizQueue.length) * 100);
+  document.getElementById('quiz-progress').style.width = pct + '%';
+}
+
+function checkQuizAnswer(isCorrect, btn, word) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  document.querySelectorAll('.quiz-option').forEach(b => b.classList.add('disabled'));
+
+  const banner = document.getElementById('quiz-result-banner');
+  if (isCorrect) {
+    btn.classList.add('correct');
+    banner.innerHTML = `<span class="result-banner-icon">✅</span><div class="result-banner-text">Правильно! <span class="result-banner-answer">${word.he}</span></div>`;
+    banner.className = 'result-banner correct';
+    addXP(10); state.totalRight++;
+  } else {
+    btn.classList.add('wrong');
+    banner.innerHTML = `<span class="result-banner-icon">❌</span><div class="result-banner-text">Ошибка! Правильно: <span class="result-banner-answer">${word.he}</span></div>`;
+    banner.className = 'result-banner wrong';
+    state.totalWrong++;
+    // Highlight correct
+    document.querySelectorAll('.quiz-option').forEach(b => {
+      if (b.textContent === word.he) b.classList.add('correct');
+    });
+  }
+  banner.classList.remove('hidden');
+  sm2Update(word.id, isCorrect ? 5 : 1);
+  saveState();
+  document.getElementById('quiz-next-btn').classList.remove('hidden');
+  updateStreakBadge();
+}
+
+function quizNext() {
+  quizIndex++;
+  nextQuizQuestion();
+}
+
+// ══════════════════════════════════════════════════════════
+// MATCH GAME
+// ══════════════════════════════════════════════════════════
+
+let matchPairs = [];
+let matchSelected = null;
+let matchSolved = 0;
+
+function startMatch() {
+  filteredWords = getFilteredWords();
+  const pool = shuffle([...filteredWords]).slice(0, 5);
+  matchPairs = pool;
+  matchSelected = null;
+  matchSolved = 0;
+  document.getElementById('match-score-label').textContent = '';
+
+  const grid = document.getElementById('match-grid');
+  grid.innerHTML = '';
+
+  // Build mixed left (RU) and right (HE) columns
+  const lefts = shuffle(pool.map((w,i) => ({id:w.id, text:w.ru, side:'ru', idx:i})));
+  const rights = shuffle(pool.map((w,i) => ({id:w.id, text:w.he, side:'he', idx:i})));
+
+  const all = [];
+  for (let i=0; i<5; i++) { all.push(lefts[i]); all.push(rights[i]); }
+
+  all.forEach(item => {
+    const card = document.createElement('button');
+    card.className = 'match-card' + (item.side==='he' ? ' hebrew' : '');
+    card.textContent = item.text;
+    card.dataset.id = item.id;
+    card.dataset.side = item.side;
+    card.addEventListener('click', () => onMatchClick(card, item));
+    grid.appendChild(card);
+  });
+}
+
+function onMatchClick(el, item) {
+  if (el.classList.contains('done') || el.classList.contains('correct')) return;
+  if (matchSelected && matchSelected.el === el) {
+    el.classList.remove('selected');
+    matchSelected = null; return;
+  }
+  if (matchSelected) {
+    if (matchSelected.item.id === item.id && matchSelected.item.side !== item.side) {
+      // CORRECT
+      el.classList.add('correct');
+      matchSelected.el.classList.add('correct');
+      matchSolved++;
+      addXP(15);
+      state.totalRight++;
+      saveState();
+      matchSelected = null;
+      if (matchSolved === matchPairs.length) {
+        setTimeout(() => { document.getElementById('match-score-label').textContent = `🎉 Все пары!`; }, 300);
+      }
+    } else {
+      // WRONG
+      el.classList.add('wrong');
+      matchSelected.el.classList.add('wrong');
+      state.totalWrong++; saveState();
+      const prevEl = matchSelected.el;
+      matchSelected = null;
+      setTimeout(() => { el.classList.remove('wrong'); prevEl.classList.remove('wrong'); }, 600);
+    }
+  } else {
+    el.classList.add('selected');
+    matchSelected = { el, item };
+  }
+  updateStreakBadge();
+}
+
+// ══════════════════════════════════════════════════════════
+// VERBS
+// ══════════════════════════════════════════════════════════
+
+let verbBinyan = 'all', verbTense = 'all', verbMode = 'flash';
+let vflashQueue = [], vflashIndex = 0, vflashRevealed = false, vflashCurrent = null;
+
+document.querySelectorAll('#binyan-chips .chip').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('#binyan-chips .chip').forEach(x => x.classList.remove('active'));
+    c.classList.add('active'); verbBinyan = c.dataset.binyan;
+    initVFlash(); renderVerbTable();
+  });
+});
+document.querySelectorAll('#tense-chips .chip').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('#tense-chips .chip').forEach(x => x.classList.remove('active'));
+    c.classList.add('active'); verbTense = c.dataset.tense;
+    initVFlash(); renderVerbTable();
+  });
+});
+document.querySelectorAll('.mode-btn[data-vmode]').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.mode-btn[data-vmode]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); verbMode = b.dataset.vmode;
+    document.getElementById('vmode-flash').classList.toggle('hidden', verbMode !== 'flash');
+    document.getElementById('vmode-table').classList.toggle('hidden', verbMode !== 'table');
+    document.getElementById('vmode-quiz').classList.toggle('hidden', verbMode !== 'quiz');
+    if (verbMode === 'flash') initVFlash();
+    if (verbMode === 'table') renderVerbTable();
+    if (verbMode === 'quiz') initVQuiz();
+  });
+});
+
+function getFilteredVerbs() {
+  return VERBS.filter(v => {
+    if (verbBinyan !== 'all' && v.binyan !== verbBinyan) return false;
+    return true;
+  });
+}
+
+function getVerbCards() {
+  // Flatten: each verb × each tense form
+  const verbs = getFilteredVerbs();
+  const tenses = verbTense === 'all' ? ['past','present','future'] : [verbTense === 'past' ? 'past' : verbTense === 'present' ? 'present' : 'future'];
+  const persons = [
+    {key:'m1', label:'я (м)', ru:'я'},
+    {key:'f1', label:'я (ж)', ru:'я'},
+    {key:'m2', label:'ты (м)', ru:'ты'},
+    {key:'f2', label:'ты (ж)', ru:'ты'},
+    {key:'m3', label:'он', ru:'он'},
+    {key:'f3', label:'она', ru:'она'},
+  ];
+  const cards = [];
+  verbs.forEach(v => {
+    tenses.forEach(t => {
+      persons.forEach(p => {
+        const form = v[t] && v[t][p.key];
+        if (!form) return;
+        cards.push({
+          id: `${v.id}_${t}_${p.key}`,
+          ru: `${v.ru} — ${p.label}`,
+          he: form,
+          meta: `${v.binyan} · ${t === 'past' ? 'прошлое' : t === 'present' ? 'настоящее' : 'будущее'}`,
+          inf: v.inf,
+          root: v.root,
+        });
+      });
+    });
+  });
+  return cards;
+}
+
+function initVFlash() {
+  vflashQueue = shuffle(getVerbCards());
+  vflashIndex = 0; vflashRevealed = false;
+  showVFlash();
+}
+
+function showVFlash() {
+  if (!vflashQueue.length) { document.getElementById('vflash-ru').textContent = 'Нет глаголов'; return; }
+  vflashCurrent = vflashQueue[vflashIndex % vflashQueue.length];
+  vflashRevealed = false;
+  document.getElementById('vflash-ru').textContent = vflashCurrent.ru;
+  document.getElementById('vflash-he').textContent = vflashCurrent.he;
+  document.getElementById('vflash-he').classList.add('hidden');
+  document.getElementById('vsm2-btns').classList.add('hidden');
+  document.getElementById('vflash-meta').textContent = vflashCurrent.meta + ' · ' + vflashCurrent.inf;
+}
+
+function vflashReveal() {
+  if (vflashRevealed) return;
+  vflashRevealed = true;
+  document.getElementById('vflash-he').classList.remove('hidden');
+  document.getElementById('vsm2-btns').classList.remove('hidden');
+}
+
+function vsm2Answer(q) {
+  if (!vflashCurrent) return;
+  sm2Update(vflashCurrent.id, q);
+  if (q >= 4) { addXP(10); state.totalRight++; } else { state.totalWrong++; }
+  saveState();
+  vflashIndex++;
+  if (vflashIndex >= vflashQueue.length) { vflashIndex = 0; vflashQueue = shuffle(getVerbCards()); }
+  showVFlash();
+}
+
+function renderVerbTable() {
+  const verbs = getFilteredVerbs();
+  const list = document.getElementById('verb-selector-list');
+  list.innerHTML = '';
+  document.getElementById('verb-conj-card').classList.add('hidden');
+  verbs.forEach(v => {
+    const btn = document.createElement('button');
+    btn.className = 'btn btn-secondary';
+    btn.style.cssText = 'margin-bottom:6px; width:100%; justify-content:space-between; padding:12px 14px;';
+    btn.innerHTML = `<span style="direction:rtl;">${v.inf}</span><span style="color:var(--text3); font-size:12px;">${v.ru}</span>`;
+    btn.onclick = () => showVerbConj(v);
+    list.appendChild(btn);
+  });
+}
+
+function showVerbConj(v) {
+  document.getElementById('verb-conj-card').classList.remove('hidden');
+  document.getElementById('verb-conj-title').innerHTML = `<span style="direction:rtl; font-size:18px;">${v.inf}</span> — ${v.ru} <span class="binyan-badge">${v.binyan}</span>`;
+
+  const tenses = verbTense === 'all' ? ['past','present','future'] : [verbTense];
+  const persons = [
+    {key:'m1', label:'я (м)'}, {key:'f1', label:'я (ж)'},
+    {key:'m2', label:'ты (м)'}, {key:'f2', label:'ты (ж)'},
+    {key:'m3', label:'он'}, {key:'f3', label:'она'},
+  ];
+  const tbl = document.getElementById('verb-conj-table');
+  tbl.innerHTML = `<tr><th>Лицо</th>${tenses.map(t => `<th>${t==='past'?'עָבַר':t==='present'?'הוֹוֶה':'עָתִיד'}</th>`).join('')}</tr>`;
+  persons.forEach(p => {
+    const row = document.createElement('tr');
+    row.innerHTML = `<td>${p.label}</td>${tenses.map(t => `<td class="heb">${(v[t]&&v[t][p.key]) || '—'}</td>`).join('')}`;
+    tbl.appendChild(row);
+  });
+}
+
+// Verb Quiz
+let vquizQueue = [], vquizIdx = 0, vquizAnswered = false;
+
+function initVQuiz() {
+  vquizQueue = shuffle(getVerbCards());
+  vquizIdx = 0; vquizAnswered = false;
+  nextVQuiz();
+}
+
+function nextVQuiz() {
+  if (!vquizQueue.length) return;
+  if (vquizIdx >= vquizQueue.length) { vquizIdx = 0; vquizQueue = shuffle(getVerbCards()); }
+  const w = vquizQueue[vquizIdx];
+  vquizAnswered = false;
+  document.getElementById('vquiz-label').textContent = w.meta + ' — ' + w.inf;
+  document.getElementById('vquiz-word').textContent = w.ru;
+  document.getElementById('vquiz-next-btn').classList.add('hidden');
+  document.getElementById('vquiz-result-banner').classList.add('hidden');
+
+  const allCards = getVerbCards();
+  const opts = [w];
+  shuffle(allCards.filter(x => x.id !== w.id)).slice(0,3).forEach(o => opts.push(o));
+  shuffle(opts);
+  const container = document.getElementById('vquiz-options');
+  container.innerHTML = '';
+  opts.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = opt.he;
+    btn.onclick = () => {
+      if (vquizAnswered) return;
+      vquizAnswered = true;
+      document.querySelectorAll('#vquiz-options .quiz-option').forEach(b => b.classList.add('disabled'));
+      const isCorrect = opt.id === w.id;
+      const banner = document.getElementById('vquiz-result-banner');
+      if (isCorrect) {
+        btn.classList.add('correct');
+        banner.innerHTML = `<span class="result-banner-icon">✅</span><div>Правильно! <span class="result-banner-answer">${w.he}</span></div>`;
+        banner.className = 'result-banner correct';
+        addXP(10); state.totalRight++;
+      } else {
+        btn.classList.add('wrong');
+        banner.innerHTML = `<span class="result-banner-icon">❌</span><div>Ошибка! <span class="result-banner-answer">${w.he}</span></div>`;
+        banner.className = 'result-banner wrong';
+        document.querySelectorAll('#vquiz-options .quiz-option').forEach(b => { if(b.textContent===w.he) b.classList.add('correct'); });
+        state.totalWrong++;
+      }
+      banner.classList.remove('hidden');
+      sm2Update(w.id, isCorrect ? 5 : 1);
+      saveState();
+      document.getElementById('vquiz-next-btn').classList.remove('hidden');
+    };
+    container.appendChild(btn);
+  });
+}
+
+function vquizNext() { vquizIdx++; nextVQuiz(); }
+
+// ══════════════════════════════════════════════════════════
+// ROOTS
+// ══════════════════════════════════════════════════════════
+
+let rootMode = 'browse';
+let rquizQueue = [], rquizIdx = 0, rquizAnswered = false;
+
+document.querySelectorAll('.mode-btn[data-rmode]').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.mode-btn[data-rmode]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); rootMode = b.dataset.rmode;
+    document.getElementById('rmode-browse').classList.toggle('hidden', rootMode !== 'browse');
+    document.getElementById('rmode-quiz').classList.toggle('hidden', rootMode !== 'quiz');
+    if (rootMode === 'quiz') initRQuiz();
+  });
+});
+
+function renderRoots() {
+  const list = document.getElementById('roots-list');
+  list.innerHTML = '';
+  ROOTS.forEach(r => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="root-header">
+        <div>
+          <div style="font-size:12px; font-weight:700; color:var(--text3); text-transform:uppercase; letter-spacing:0.5px;">Корень</div>
+          <div class="root-meaning">${r.meaning}</div>
+        </div>
+        <div class="root-letters">${r.root}</div>
+      </div>
+      <div class="root-words">${r.words.map(w => `<div class="root-word"><span>${w.he}</span><span class="root-word-ru">${w.ru}</span></div>`).join('')}</div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+function initRQuiz() {
+  // Quiz: show a word, pick the root
+  const items = [];
+  ROOTS.forEach(r => r.words.forEach(w => items.push({word:w.he, ru:w.ru, root:r.root, rootId:r.id})));
+  rquizQueue = shuffle(items);
+  rquizIdx = 0; rquizAnswered = false;
+  nextRQuiz();
+}
+
+function nextRQuiz() {
+  if (!rquizQueue.length) return;
+  if (rquizIdx >= rquizQueue.length) { rquizIdx = 0; rquizQueue = shuffle([...rquizQueue]); }
+  const w = rquizQueue[rquizIdx];
+  rquizAnswered = false;
+  document.getElementById('rquiz-word').textContent = w.word;
+  document.getElementById('rquiz-meaning').textContent = w.ru;
+  document.getElementById('rquiz-next-btn').classList.add('hidden');
+  document.getElementById('rquiz-result-banner').classList.add('hidden');
+
+  const opts = [w];
+  shuffle(ROOTS.filter(r => r.id !== w.rootId)).slice(0,3).forEach(r => opts.push({root:r.root, rootId:r.id}));
+  shuffle(opts);
+  const container = document.getElementById('rquiz-options');
+  container.innerHTML = '';
+  opts.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.style.fontSize = '20px';
+    btn.textContent = opt.root;
+    btn.onclick = () => {
+      if (rquizAnswered) return;
+      rquizAnswered = true;
+      document.querySelectorAll('#rquiz-options .quiz-option').forEach(b => b.classList.add('disabled'));
+      const isCorrect = opt.rootId === w.rootId;
+      const banner = document.getElementById('rquiz-result-banner');
+      if (isCorrect) {
+        btn.classList.add('correct');
+        banner.innerHTML = `<span class="result-banner-icon">✅</span><div>Правильно!</div>`;
+        banner.className = 'result-banner correct';
+        addXP(15); state.totalRight++;
+      } else {
+        btn.classList.add('wrong');
+        banner.innerHTML = `<span class="result-banner-icon">❌</span><div>Корень: <span class="result-banner-answer">${w.root}</span></div>`;
+        banner.className = 'result-banner wrong';
+        document.querySelectorAll('#rquiz-options .quiz-option').forEach(b => { if(b.textContent===w.root) b.classList.add('correct'); });
+        state.totalWrong++;
+      }
+      banner.classList.remove('hidden');
+      saveState();
+      document.getElementById('rquiz-next-btn').classList.remove('hidden');
+    };
+    container.appendChild(btn);
+  });
+}
+
+function rquizNext() { rquizIdx++; nextRQuiz(); }
+
+// ══════════════════════════════════════════════════════════
+// PHRASES
+// ══════════════════════════════════════════════════════════
+
+let phraseFilter = 'all';
+document.querySelectorAll('#practice-chips .chip').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('#practice-chips .chip').forEach(x => x.classList.remove('active'));
+    c.classList.add('active'); phraseFilter = c.dataset.pcat;
+    renderPhrases();
+  });
+});
+
+function renderPhrases() {
+  const list = document.getElementById('phrases-list');
+  list.innerHTML = '';
+  const filtered = phraseFilter === 'all' ? PHRASES : PHRASES.filter(p => p.cat === phraseFilter);
+  const catNames = {greet:'Приветствия', shop:'Магазин', ask:'Вопросы', feel:'Чувства', time:'Время', dir:'Навигация'};
+  filtered.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'phrase-card';
+    card.innerHTML = `
+      <div class="phrase-heb">${p.he}</div>
+      <div class="phrase-ru">${p.ru}</div>
+      <span class="phrase-tag">${catNames[p.cat]||p.cat}</span>
+    `;
+    list.appendChild(card);
+  });
+}
+
+// ══════════════════════════════════════════════════════════
+// PROGRESS
+// ══════════════════════════════════════════════════════════
+
+function updateProgress() {
+  document.getElementById('prog-streak').textContent = state.streak + ' дней';
+  document.getElementById('prog-xp-today').textContent = state.xpToday + ' XP';
+  document.getElementById('prog-xp-total').textContent = state.xp + ' XP';
+  const learned = Object.values(state.cards).filter(c => c.reps > 0).length;
+  document.getElementById('prog-learned').textContent = learned;
+  document.getElementById('prog-today-answers').textContent = state.totalRight + state.totalWrong;
+  document.getElementById('prog-total-answers').textContent = state.totalRight + state.totalWrong;
+  const total = state.totalRight + state.totalWrong;
+  document.getElementById('prog-accuracy').textContent = total ? Math.round(state.totalRight/total*100)+'%' : '—';
+
+  const today = todayStr();
+  const allIds = [...WORDS.map(w=>w.id), ...VERBS.map(v=>v.id)];
+  const due = allIds.filter(id => getCard(id).due <= today).length;
+  const newCards = allIds.filter(id => !state.cards[id] || state.cards[id].reps === 0).length;
+  const tomorrow = new Date(Date.now()+86400000).toISOString().slice(0,10);
+  const tmrw = allIds.filter(id => { const c=state.cards[id]; return c && c.due===tomorrow; }).length;
+  document.getElementById('prog-due').textContent = due;
+  document.getElementById('prog-new').textContent = newCards;
+  document.getElementById('prog-tomorrow').textContent = tmrw;
+}
+
+function updateStreakBadge() {
+  document.getElementById('streak-badge').textContent = '🔥 ' + state.streak;
+}
+
+function resetProgress() {
+  state = {cards:{}, xp:0, xpToday:0, streak:0, lastDate:todayStr(), totalRight:0, totalWrong:0};
+  saveState();
+  updateStreakBadge();
+  initFlash(); initQuiz(); startMatch();
+}
+
+// ══════════════════════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════════════════════
+
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1500);
+}
+
+// ══════════════════════════════════════════════════════════
+// UTILS
+// ══════════════════════════════════════════════════════════
+
+function shuffle(arr) {
+  for (let i = arr.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]] = [arr[j],arr[i]];
+  }
+  return arr;
+}
+
+// ══════════════════════════════════════════════════════════
+// IMPORT / EXPORT
+// ══════════════════════════════════════════════════════════
+
+let importFormat = 'csv';
+
+document.querySelectorAll('#import-format-tabs .mode-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#import-format-tabs .mode-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    importFormat = b.dataset.fmt;
+    ['csv','json','txt'].forEach(f => {
+      document.getElementById('import-format-'+f).classList.toggle('hidden', f !== importFormat);
+    });
+  });
+});
+
+document.getElementById('import-file').addEventListener('change', (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const text = ev.target.result;
+    const ext = f.name.split('.').pop().toLowerCase();
+    let fmt = importFormat;
+    if (ext === 'csv') fmt = 'csv';
+    else if (ext === 'json') fmt = 'json';
+    else if (ext === 'txt') fmt = 'txt';
+    importWords(text, fmt);
+  };
+  reader.readAsText(f);
+});
+
+function importFromPaste() {
+  const text = document.getElementById('import-paste').value.trim();
+  if (!text) { showToast('Вставь текст сначала'); return; }
+  importWords(text, importFormat);
+}
+
+function importWords(text, fmt) {
+  let parsed = [];
+  let errors = [];
+
+  try {
+    if (fmt === 'json') {
+      const data = JSON.parse(text);
+      if (!Array.isArray(data)) throw new Error('JSON должен быть массивом');
+      data.forEach((item, i) => {
+        if (!item.he || !item.ru) { errors.push(`Строка ${i+1}: нет he или ru`); return; }
+        parsed.push({
+          he: String(item.he).trim(),
+          ru: String(item.ru).trim(),
+          type: item.type || 'noun',
+          level: parseInt(item.level) || 3,
+          cat: item.cat || '',
+        });
+      });
+    } else if (fmt === 'csv') {
+      const lines = text.split(/\r?\n/).filter(l => l.trim());
+      if (!lines.length) throw new Error('Пустой файл');
+      // Parse header
+      const headers = parseCsvLine(lines[0]).map(h => h.trim().toLowerCase());
+      const heIdx = headers.indexOf('he');
+      const ruIdx = headers.indexOf('ru');
+      const typeIdx = headers.indexOf('type');
+      const levelIdx = headers.indexOf('level');
+      const catIdx = headers.indexOf('cat');
+      if (heIdx === -1 || ruIdx === -1) throw new Error('CSV должен иметь колонки "he" и "ru"');
+
+      for (let i = 1; i < lines.length; i++) {
+        const cols = parseCsvLine(lines[i]);
+        if (!cols[heIdx] || !cols[ruIdx]) { continue; }
+        parsed.push({
+          he: cols[heIdx].trim(),
+          ru: cols[ruIdx].trim(),
+          type: (typeIdx >= 0 && cols[typeIdx]) ? cols[typeIdx].trim() : 'noun',
+          level: (levelIdx >= 0 && cols[levelIdx]) ? parseInt(cols[levelIdx]) : 3,
+          cat: (catIdx >= 0 && cols[catIdx]) ? cols[catIdx].trim() : '',
+        });
+      }
+    } else if (fmt === 'txt') {
+      const lines = text.split(/\r?\n/).filter(l => l.trim());
+      lines.forEach((line, i) => {
+        // Try delimiters: =, —, –, -, |, \t
+        let parts;
+        const delims = [' = ', '=', ' — ', ' – ', ' - ', '|', '\t'];
+        for (const d of delims) {
+          if (line.includes(d)) { parts = line.split(d); break; }
+        }
+        if (!parts || parts.length < 2) { errors.push(`Строка ${i+1}: не распознана`); return; }
+        // Auto-detect: if first part is hebrew, it's he; else ru
+        const isHebrew = /[\u0590-\u05FF]/.test(parts[0]);
+        const he = (isHebrew ? parts[0] : parts[1]).trim();
+        const ru = (isHebrew ? parts[1] : parts[0]).trim();
+        parsed.push({ he, ru, type:'noun', level:3, cat:'' });
+      });
+    }
+  } catch (e) {
+    showImportResult(`❌ Ошибка: ${e.message}`, false);
+    return;
+  }
+
+  if (!parsed.length) {
+    showImportResult(`❌ Не найдено слов для импорта`, false);
+    return;
+  }
+
+  // Add IDs and mark as custom
+  const startId = (state.custom || []).length;
+  const newWords = parsed.map((w, i) => ({
+    ...w,
+    id: 'cust_' + (startId + i) + '_' + Date.now(),
+    custom: true,
+  }));
+
+  state.custom = [...(state.custom || []), ...newWords];
+  saveState();
+  // Activate "custom" filter
+  if (!state.activeLevels.includes('custom')) {
+    state.activeLevels.push('custom');
+    document.querySelector('#custom-level-chip').classList.add('active');
+  }
+  saveState();
+
+  refreshWords();
+  updateSettingsInfo();
+  let msg = `✅ Импортировано: ${newWords.length} слов`;
+  if (errors.length) msg += ` · ⚠️ ошибок: ${errors.length}`;
+  showImportResult(msg, true);
+  document.getElementById('import-paste').value = '';
+  document.getElementById('import-file').value = '';
+}
+
+function parseCsvLine(line) {
+  // Simple CSV parser supporting quotes
+  const result = [];
+  let cur = '';
+  let inQuote = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (c === '"') {
+      if (inQuote && line[i+1] === '"') { cur += '"'; i++; }
+      else inQuote = !inQuote;
+    } else if (c === ',' && !inQuote) {
+      result.push(cur); cur = '';
+    } else { cur += c; }
+  }
+  result.push(cur);
+  return result;
+}
+
+function showImportResult(msg, ok) {
+  const el = document.getElementById('import-result');
+  el.textContent = msg;
+  el.style.background = ok ? '#f0fdf4' : '#fef2f2';
+  el.style.color = ok ? 'var(--green-dark)' : 'var(--red)';
+  el.style.border = '2px solid ' + (ok ? 'var(--green)' : 'var(--red)');
+  el.classList.remove('hidden');
+  setTimeout(() => el.classList.add('hidden'), 5000);
+}
+
+function downloadTemplate(fmt) {
+  let content = '';
+  let mime = 'text/plain';
+  let fname = 'hebrew_template.' + fmt;
+
+  if (fmt === 'csv') {
+    content = 'he,ru,type,level,cat\n';
+    content += 'שָׁלוֹם,привет,phrase,1,greet\n';
+    content += 'מַחְשֵׁב,компьютер,noun,3,tech\n';
+    content += 'חָשׁוּב,важный,adj,3,\n';
+    content += 'בְּעֶרֶךְ,примерно,adv,3,\n';
+    mime = 'text/csv';
+  } else if (fmt === 'json') {
+    const data = [
+      {he:'שָׁלוֹם', ru:'привет', type:'phrase', level:1, cat:'greet'},
+      {he:'מַחְשֵׁב', ru:'компьютер', type:'noun', level:3, cat:'tech'},
+      {he:'חָשׁוּב', ru:'важный', type:'adj', level:3},
+    ];
+    content = JSON.stringify(data, null, 2);
+    mime = 'application/json';
+  } else {
+    content = 'שָׁלוֹם = привет\nמַחְשֵׁב = компьютер\nחָשׁוּב = важный';
+  }
+
+  const blob = new Blob([content], {type: mime});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = fname;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function exportData() {
+  const data = {
+    custom: state.custom || [],
+    known: state.known || {},
+    cards: state.cards || {},
+    exported: new Date().toISOString(),
+  };
+  const content = JSON.stringify(data, null, 2);
+  const blob = new Blob([content], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'hebrew_my_data_' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('💾 Данные сохранены');
+}
+
+function clearCustomWords() {
+  state.custom = [];
+  saveState();
+  refreshWords();
+  updateSettingsInfo();
+  showToast('Удалено');
+}
+
+function updateSettingsInfo() {
+  document.getElementById('custom-words-count').textContent = (state.custom || []).length;
+  document.getElementById('known-words-count').textContent = Object.keys(state.known || {}).length;
+  document.getElementById('info-words-count').textContent = WORDS.length;
+  document.getElementById('info-verbs-count').textContent = VERBS.length;
+  document.getElementById('info-roots-count').textContent = ROOTS.length;
+  document.getElementById('info-phrases-count').textContent = PHRASES.length;
+}
+
+// Sync level chip states from saved state on init
+function syncLevelChips() {
+  document.querySelectorAll('#words-level-chips .chip').forEach(c => {
+    const level = c.dataset.level;
+    const isActive = level === 'custom'
+      ? state.activeLevels.includes('custom')
+      : state.activeLevels.includes(parseInt(level, 10));
+    c.classList.toggle('active', isActive);
+  });
+}
+
+// ══════════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════════
+
+loadState();
+syncLevelChips();
+updateStreakBadge();
+filteredWords = getFilteredWords();
+updateWordsSub();
+initFlash();
+initVFlash();
+renderVerbTable();
+renderRoots();
+renderPhrases();
+updateSettingsInfo();
+</script>
+</body>
+</html>
